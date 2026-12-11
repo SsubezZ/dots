@@ -1,0 +1,514 @@
+# ==============================================================================
+# Includes
+[include]
+files = ["appearance.toml"]
+
+[include.optional]
+files = []
+
+
+[environment]
+  TERMINAL = "alacritty"
+  ROFI = "/home/subez/.config/rofi/scripts/rofi.sh"
+  GTK_THEME = ""
+  QT_QPA_PLATFORMTHEME = "gtk3"
+
+# ==============================================================================
+# General
+[general]
+autostart = ["swaybg -i ~/Gits/wallpapers/mountain/mount_whitney_smooth.png", "waybar", "rofi-polkit-agent -theme ~/.config/rofi/scripts/rofi-polkit-agent.rasi  &>/dev/null", "xsettingsd &>/dev/null", "wl-paste --type text --watch cliphist store", "wl-paste --type image --watch cliphist store", "python3 -m http.server 8912 --directory ~/.config/librewolf/librewolf/8t24s9a3.default-default/chrome/extension --bind 127.0.0.1", "~/Gits/roundframe/roundframe", "hypridle"]
+# xwayland = false
+# Sharp X11 apps and games on scaled outputs; they see physical resolutions.
+# xwayland_native_resolution = true
+# Umbriel announces the X11 interface scale and cursor theme through XSETTINGS.
+# Turn this off to run your own manager, such as xsettingsd.
+xwayland_xsettings = false
+xwayland_primary_output = "eDP-1"
+# nvidia_sync_workaround = false
+# attach_modal_dialogs = false
+show_cheatsheet = false
+
+# ==============================================================================
+# Lid events
+[events]
+lid_close = "umbriel msg output-disable eDP-1"
+lid_open = "umbriel msg output-enable eDP-1"
+
+# ==============================================================================
+# Screencast
+# By default, the first target-changing action during an active share asks for
+# confirmation. Disable that protection only if immediate keybind changes are
+# preferred.
+# https://docs.noctalia.dev/umbriel/configuration/#screencast
+#
+# [screencast]
+# disable_dynamic_confirmation = true
+
+# ==============================================================================
+# Outputs
+[output.eDP-1]
+mode = "1920x1080@60"
+# mode = "1024x768@75.029"
+position = [0, 0]
+scale = 1.0
+# vrr = "fullscreen"
+# hdr = "auto"
+# sdr_transfer = "gamma22" # Or "srgb" for piecewise SDR decoding in HDR.
+workspaces = 6
+workspace_axis = "vertical"
+
+[[workspace]]
+index = 4
+layout.mode = "stacking"
+[[workspace]]
+index = 3
+layout.mode = "scrolling"
+
+# ==============================================================================
+# Appearance
+[appearance]
+border_width = 2
+outer_border_width = 0
+corner_radius = 12
+drag_opacity = 0.95
+opaque_fullscreen = true
+prefer_no_csd = true
+
+[[window_rule]]
+blur = false
+shadow = false
+[[layer_rule]]
+blur = false
+blur_ignore_alpha = 0.5
+blur_popups = true
+blur_optimized = false
+
+[appearance.blur]
+enabled = false
+optimized = true
+passes = 3
+radius = 10
+noise = 0.025
+brightness = 1.0
+contrast = 1.0
+saturation = 1.0
+
+[appearance.shadow]
+enabled = false
+softness = 1
+offset_x = 4
+offset_y = 4
+
+[colors]
+warning = "#E0E0E0FF"
+error = "#FF6B6BFF"
+shadow = "#00000099"
+
+[appearance.title_bar]
+mode = "negotiated"
+height = 28
+font = "Fira Sans 10"
+button_position = "right" # or "left"
+buttons = ["maximize", "close"]
+button_corner_radius = 5
+button_glyph = "hover"
+button_background = true
+
+# ==============================================================================
+# Input
+#
+[input]
+[input.keyboard]
+numlock_toggle = true
+repeat_delay = 250
+repeat_rate = 20
+
+[input.cursor]
+follows_focus = true
+
+[input.focus]
+follows_mouse = "always"
+hover_raises = false # Hover focuses only; clicks and keybinds raise.
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+
+[input.drag_edge_scroll]
+enabled = true
+trigger_zone = 30
+delay_ms = 100
+max_speed = 1500.0
+
+[overview]
+zoom = 0.55
+scroll_factor_horizontal = 1.0
+scroll_factor_vertical = 1.0
+background_blur = false
+workspace_wallpaper = false
+shortcuts = true
+shortcut_keys = "1234567890"
+
+# ==============================================================================
+# Keybinds
+[keybinds]
+"Mod+slash" = { action = "cheatsheet-toggle", repeat = false }
+# Applications/Sessions binds
+"Mod+Q" = { action = "spawn $TERMINAL", repeat = false }
+"Mod+W" = { action = "spawn librewolf", repeat = false }
+"Mod+E" = { action = "spawn nemo", repeat = false }
+"Mod+Shift+E" = { action = "spawn luciole", repeat = false }
+"XF86Calculator" = { action = "spawn $TERMINAL -e nvim", repeat = false }
+"Mod+C" = { action = "window-close", repeat = false }
+"Mod+Shift+C" = { action = "window-kill", repeat = false }
+"Mod+Z" = { action = "spawn makoctl center toggle", repeat = false }
+"Mod+Shift+Z" = { action = "spawn swaync-client -t", repeat = false }
+"Mod+L" = { action = "spawn hyprlock", repeat = false }
+"Mod+O" = { action = "spawn pkill -SIGUSR1 waybar || waybar", repeat = false }
+"Mod+Shift+O" = { action = "spawn pkill -SIGUSR2 waybar || waybar", repeat = false }
+"Mod+Escape" = {action = "session-quit", repeat = false }
+"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+# ROFI binds
+"Mod+A" = { action = """spawn $ROFI "rofi -show-icons -show drun -modi run,drun,filebrowser -theme-str 'listview {columns: 2;}'" """, repeat = false }
+"Alt+grave" = { action = """spawn $ROFI "rofi -show-icons -show window -modi window -theme-str 'window {width: 600px;} listview {columns: 1;}'" """, repeat = false }
+"Mod+J"       = { action = """spawn $ROFI "rofi -theme-str 'configuration {show-icons: false;} window { width: 250px;} listview {columns: 1;} element-text {vertical-align: 0.50; horizontal-align: 0.50;} inputbar {enabled: false;}' -modes out:$HOME/.config/rofi/scripts/sound-output-port.sh,in:$HOME/.config/rofi/scripts/sound-input-port.sh -show out" """, repeat = false }
+"Mod+Ctrl+W" = { action = "spawn $ROFI $HOME/.config/rofi/scripts/web-bookmarks.sh", repeat = false }
+"Mod+Shift+W" = { action = "spawn $ROFI $HOME/.config/rofi/scripts/web-search.sh", repeat = false }
+"Mod+Shift+J" = { action = """spawn $ROFI "rofi -theme-str 'configuration {show-icons: false;} window {width: 600px;} listview {columns: 1;} element-text {vertical-align: 0.50; horizontal-align: 0.50;} inputbar {enabled: false;}' -modes outs:$HOME/.config/rofi/scripts/sound-output.sh,ins:$HOME/.config/rofi/scripts/sound-input.sh -show outs" """, repeat = false }
+"Mod+V" = { action = "spawn $ROFI $HOME/.config/rofi/scripts/cliphist-rofi.sh", repeat = false }
+
+
+# Screenshot binds
+"Print" = { action = "spawn ~/.config/umbriel/scripts/screenshot_umbriel.sh screen", repeat = false }
+"Shift+Print" = { action = "spawn ~/.config/umbriel/scripts/screenshot_umbriel.sh area", repeat = false }
+"Control+Print" = { action = "spawn ~/.config/umbriel/scripts/screenshot_umbriel.sh active", repeat = false }
+"Mod+Print" = { action = "spawn ~/.config/umbriel/scripts/screenshot_umbriel.sh window", repeat = false }
+
+# Colorpicker binds
+"Mod+H"       = { action = "spawn $HOME/.config/scripts/colorpicker.sh hex", repeat = false }
+"Mod+Shift+H" = { action = "spawn $HOME/.config/scripts/colorpicker.sh rgb", repeat = false }
+"Mod+Ctrl+H"  = { action = "spawn $HOME/.config/scripts/colorpicker.sh hsv", repeat = false }
+
+# Volume binds
+"XF86AudioRaiseVolume" = { action = """spawn ~/.config/scripts/osd.sh volume sink up || wpctl set-volume -l "2.0" @DEFAULT_AUDIO_SINK@ 1%+""", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = """spawn ~/.config/scripts/osd.sh volume sink down || wpctl set-volume -l "2.0" @DEFAULT_AUDIO_SINK@ 1%-""", allow_when_locked = true }
+"XF86AudioMute" = { action = """spawn ~/.config/scripts/osd.sh volume sink mute || wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle""", allow_when_locked = true, repeat = false }
+"Shift+XF86AudioRaiseVolume" = { action = """spawn ~/.config/scripts/osd.sh volume source up || wpctl set-volume -l "1.0" @DEFAULT_AUDIO_SOURCE@ 1%+""", allow_when_locked = true }
+"Shift+XF86AudioLowerVolume" = { action = """spawn ~/.config/scripts/osd.sh volume source down || wpctl set-volume -l "1.0" @DEFAULT_AUDIO_SOURCE@ 1%-""", allow_when_locked = true }
+"Shift+XF86AudioMute" = { action = """spawn ~/.config/scripts/osd.sh volume source mute || wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle""", allow_when_locked = true, repeat = false }
+
+# Media binds
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true, repeat = false }
+"XF86MonBrightnessUp" = { action = """spawn ~/.config/scripts/osd.sh brightness up || brightnessctl set 5%+""", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = """spawn ~/.config/scripts/osd.sh brightness down || brightnessctl set 5%-""", allow_when_locked = true }
+
+# Focus and movement binds
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Alt+Tab" = "window-focus-next"
+"Alt+Shift+Tab" = "window-focus-previous"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Down" = "window-move-down"
+"Mod+Shift+Left" = "window-move-left"
+"Mod+Shift+Right" = "window-move-right"
+
+# Window state and layout binds
+"Mod+F1" = { action = "workspace-set-layout toggle dwindle scrolling", repeat = false }
+"Mod+Shift+F1" = { action =  "workspace-set-layout toggle dwindle stacking", repeat = false }
+"Mod+Ctrl+F1" = { action =  "workspace-set-layout toggle dwindle master", repeat = false }
+"Mod+D" = { action =  "window-toggle-floating", release = "window-center", repeat = false }
+"Mod+Shift+D" = { action = "window-center", repeat = false } 
+"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+T" = { action = "window-toggle-pinned", repeat = false }
+"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+Ctrl+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
+"Mod+R" = { action="window-swap-next", repeat = false }
+"Mod+Shift+R" = { action = "layout-toggle-split", repeat = false }
+"Mod+Comma" = { action = "window-consume-left", repeat = false }
+"Mod+Period" = { action = "window-consume-right", repeat = false }
+"Mod+Ctrl+Comma" = { action = "window-consume-from-left", repeat = false }
+"Mod+Ctrl+Period" = { action = "window-consume-from-right", repeat = false }
+"Mod+G" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Shift+Tab" = { action = "column-focus-tab-next", repeat = true }
+"Mod+WheelUp" = "workspace-previous"
+"Mod+WheelDown" = "workspace-next"
+"Mod+Shift+WheelUp" = "window-focus-left"
+"Mod+Shift+WheelDown" = "window-focus-right"
+"Mod+Tab" = { action = "overview-toggle", repeat = false }
+
+# Workspaces binds
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace 9"
+
+# Scratchpad binds
+"Mod+Shift+S" = { action = "spawn umbriel msg window-move-to-scratchpad magick && umbriel msg scratchpad-window-show-next magick && umbriel msg window-center", repeat = false }
+# "Mod+Shift+S" = { action = "window-move-to-scratchpad magick", submap = "magick_action", repeat = false }
+# "submap[magick_action],Mod+Shift+S" = { action = "spawn umbriel msg scratchpad-toggle magick", submap = "reset" }
+# "submap[magick_action],Escape" = "submap reset"
+"Mod+S" = "scratchpad-toggle magick"
+"Mod+Ctrl+S" = { action = "window-restore-from-scratchpad magick", repeat = false }
+"Mod+Alt+S" = "scratchpad-focus-next magick"
+# btop
+"Mod+F3" = { action = "scratchpad-toggle btop", submap = "btop-open", repeat = false }
+"submap[btop-open],Mod+F3" = { action = "spawn umbriel msg window-close; sleep 0.15; umbriel msg scratchpad-toggle btop", submap = "reset", repeat = false }
+"submap[btop-open],Mod+C" = { action = "spawn umbriel msg window-close; sleep 0.15; umbriel msg scratchpad-toggle btop", submap = "reset", repeat = false }
+"submap[btop-open],Escape" = "submap reset"
+
+# ==============================================================================
+# Layout
+[layout]
+mode = "dwindle" # "scrolling", "dwindle", "master", or "stacking".
+# extent_presets = [0.333, 0.5, 0.667]
+client_maximize = "edges"
+
+[layout.stacking]
+drop_zones = true
+[layout.stacking.drop_zone_actions]
+left = "region"
+right = "region"
+top = "maximize"
+bottom = "region"
+top_left = "region"
+top_right = "region"
+bottom_left = "region"
+bottom_right = "region"
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_underfull_strip = true
+
+[layout.tabs]
+default_display = "normal"
+new_tab_position = "after_active"
+middle_click_closes = true
+
+[appearance.tab_bar]
+style = "titles"
+position = "top"
+height = 24
+font = "sans 10"
+padding = 8
+tab_gap = 2
+gap = -1
+corner_radius = 6
+title_format = "{title}"
+title_align = "center"
+visible = true
+hide_when_single = false
+max_tabs = 0
+overflow = "scroll"
+
+# ==============================================================================
+# Window rules
+# [[window_rule]]
+# default_floating_size = { width = 0.75 , height = 0.75 }
+
+[[window_rule]]
+match.app_id = "^btop$"
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+default_maximize_to_edges = true
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^(librewolf)$"
+match.title = "^(Picture-in-Picture)$"
+default_focused = false
+default_floating = true
+default_floating_size = { width = 0.25 , height = 0.25 }
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+focus_on_activate = false
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+# Keep compositor shortcuts available while a virtual machine window is focused.
+# [[window_rule]]
+# match.app_id = "^virt-manager$"
+# allow_shortcuts_inhibit = false
+
+# Keep an application drawing while it is hidden on another workspace, for programs whose other work stalls without it.
+[[window_rule]]
+match.app_id = "^heroic$"
+background_render = true
+
+
+# Keep matching windows visible locally but absent from screenshots and recordings.
+# See docs/user/window-rules.md#capture-protection.
+# [[window_rule]]
+# match.app_id = "^private-app$"
+# block_capture = true
+
+# Keep one application's modal dialogs as ordinary windows.
+[[window_rule]]
+match.app_id = "^gimp|org.inkscape.Inkscape$"
+attach_to_parent = false
+default_workspace = 4
+
+[[window_rule]]
+match.app_id = "^org.inkscape.Inkscape$"
+match.title = "^.*Input.*$"
+attach_to_parent = false
+default_workspace = 4
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^org.gnome.Calculator$"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^org.gnome.Loupe$"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^steam_app_.*|heroic$"
+attach_to_parent = false
+default_workspace = 5
+# confine_pointer = true
+
+
+# Give scratchpad windows their own border colors.
+[[window_rule]]
+match.is_scratchpad = true
+border_color_focused = "#E5C07BFF"
+border_color_unfocused = "#5C4A2AFF"
+default_floating = false
+# default_maximize_to_edges = true
+
+[[window_rule]]
+match.layout = "scrolling"
+match.is_alone = true
+default_maximize = true
+
+# Hide enabled title bars only while a window is maximized to edges.
+# [[window_rule]]
+# match.is_maximized_to_edges = true
+# title_bar = "off"
+
+# Frame the window being screencast; viewers never see the frame.
+# [[window_rule]]
+# match.is_cast_target = true
+# border_color_focused = "#40C057FF"
+# border_color_unfocused = "#40C057FF"
+
+# Leave an application that draws its own corners and shadow undecorated.
+# [[window_rule]]
+# match.app_id = "^org[.]gnome[.]TextEditor$"
+# border_width = 0
+# corner_radius = 0
+# shadow = false
+
+# ==============================================================================
+# Layer rules
+# https://docs.noctalia.dev/umbriel/layer-rules/
+
+
+# Named scratchpads can launch an application when toggled while empty.
+[[scratchpad]]
+name = "btop"
+spawn_when_empty = "$TERMINAL --class btop --title btop -e btop"
+proportional_size = true
+
+[[scratchpad]]
+name = "magick"
+layout.mode = "dwindle"
+proportional_size = true
+hide_when_empty = true
+
+# ==============================================================================
+# Overview
+[hot_corners.bottom_right]
+enabled = true
+delay_ms = 500
+action = "scratchpad-toggle magick"
+
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-toggle"
+
+[animation]
+enabled = true
+duration_ms = 250
+curve = "easeinout"
+
+[animation.windows_in]
+enabled = true
+curve = "spring:1,900"
+style = "popin"
+scale = 0.9
+
+[animation.windows_out]
+enabled = true
+curve = "spring:1,1400"
+style = "popin"
+scale = 0.9
+
+[animation.windows_move]
+enabled = true
+curve = "spring:1,800"
+
+[animation.windows_resize]
+enabled = true
+curve = "spring:1,900"
+
+[animation.windows_opacity]
+enabled = true
+curve = "spring:1,900"
+
+[animation.beziers]
+workspaces = [0.1, 1.0, 0.0, 1.0]
+
+[animation.workspaces]
+style = "slide"
+enabled = true
+duration_ms = 1000
+curve = "workspaces"
+
+[animation.overview]
+enabled = true
+duration_ms = 1000
+curve = "workspaces"
+workspace_curve = "workspaces"
+
+[animation.scratchpad]
+enabled = true
+duration_ms = 1000
+curve = "workspaces"
+dim = 0.5
+blur = false
+
+[animation.layers]
+enabled = true
+duration_ms = 300
