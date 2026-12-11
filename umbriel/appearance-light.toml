@@ -1,0 +1,47 @@
+# Generated from GTK by gtk.py
+[colors]
+background = "#FFFFFFFF"
+text_primary = "#000000FF"
+text_muted = "#666666FF"
+accent_primary = "#464646FF"
+accent_secondary = "#464646FF"
+insert_hint = "#46464666"
+backdrop = "#FFFFFFFF"
+
+[colors.border]
+focused = "#464646FF"
+unfocused = "#F0F0F0FF"
+outer = "#F0F0F0FF"
+
+[colors.title_bar]
+background = "#FFFFFFFF"
+background_unfocused = "#F0F0F0FF"
+text = "#000000FF"
+text_unfocused = "#666666FF"
+close = "#464646FF"
+close_glyph = "#FFFFFFFF"
+close_glyph_hover = "#FFFFFFFF"
+maximize = "#464646FF"
+maximize_glyph = "#FFFFFFFF"
+maximize_glyph_hover = "#FFFFFFFF"
+minimize = "#464646FF"
+minimize_glyph = "#FFFFFFFF"
+minimize_glyph_hover = "#FFFFFFFF"
+
+[colors.overview]
+background_tint = "#F0F0F033"
+workspace_background = "#F0F0F033"
+badge = "#464646FF"
+
+[colors.tab_bar]
+background = "#F0F0F0FF"
+text = "#666666FF"
+active = "#464646FF"
+active_text = "#FFFFFFFF"
+active_unfocused = "#F0F0F0FF"
+active_unfocused_text = "#000000FF"
+urgent = "#FF6B6BFF"
+urgent_text = "#FFFFFFFF"
+
+[input.cursor]
+theme = "Graphite-dark-cursors"

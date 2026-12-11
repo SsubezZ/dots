@@ -1,0 +1,10 @@
+{
+  "--uc-bg": "#0F0F0F",
+  "--uc-fg": "#FFFFFF",
+  "--uc-accent": "#DDDDDD",
+  "--uc-hover": "#2B2B2B",
+  "--uc-hover-active": "#DDDDDD",
+  "--uc-bg-secondary": "#0A0A0A",
+  "--uc-fg-muted": "#FFFFFF",
+  "--uc-border": "#2B2B2B"
+}

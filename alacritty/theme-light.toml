@@ -1,6 +1,6 @@
 [colors.primary]
 background = "0xffffff"
-foreground = "0x1f1f1f"
+foreground = "0x000000"
 
 [colors.bright]
 black = "0x5a5a5a"

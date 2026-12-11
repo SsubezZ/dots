@@ -1,6 +1,6 @@
 [colors.primary]
 background = "0x0f0f0f"
-foreground = "0xe0e0e0"
+foreground = "0xffffff"
 
 [colors.bright]
 black = "0xa6accd"
@@ -31,6 +31,6 @@ background = "0xadd7ff"
 foreground = "0x1b1e28"
 
 [window]
-opacity = 0.75
+opacity = 0.95
 blur = true
 decorations_theme_variant = "Dark"

@@ -1,0 +1,2 @@
+[general]
+import = ["~/.config/alacritty/theme-dark.toml"]

@@ -1,0 +1,30 @@
+# Generated from GTK by gtk.py
+background-color=#0F0F0FF2
+text-color=#FFFFFF
+border-color=#2B2B2B
+progress-color=#DDDDDD
+progress-full-color=#0A0A0A
+
+center-background-color=#0F0F0FF2
+center-text-color=#FFFFFF
+center-border-color=#2B2B2B
+center-dismiss-button-background-color=#0A0A0A
+center-dismiss-button-text-color=#FFFFFF
+center-dismiss-button-border-color=#2B2B2B
+center-dismiss-button-hover-background-color=#DDDDDD
+center-dismiss-button-hover-text-color=#0F0F0F
+center-dismiss-button-hover-border-color=#DDDDDD
+
+[actionable]
+action-button-background-color=#0A0A0A
+action-button-text-color=#FFFFFF
+action-button-border-color=#2B2B2B
+action-button-hover-background-color=#DDDDDD
+action-button-hover-text-color=#0F0F0F
+action-button-hover-border-color=#DDDDDD
+
+[summary~="log-.*"]
+border-color=#DDDDDD
+
+[urgency=critical]
+progress-color=over #0F0F0F

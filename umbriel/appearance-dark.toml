@@ -1,0 +1,47 @@
+# Generated from GTK by gtk.py
+[colors]
+background = "#0F0F0FFF"
+text_primary = "#FFFFFFFF"
+text_muted = "#999999FF"
+accent_primary = "#DDDDDDFF"
+accent_secondary = "#DDDDDDFF"
+insert_hint = "#DDDDDD66"
+backdrop = "#0F0F0FFF"
+
+[colors.border]
+focused = "#DDDDDDFF"
+unfocused = "#2B2B2BFF"
+outer = "#0A0A0AFF"
+
+[colors.title_bar]
+background = "#0F0F0FFF"
+background_unfocused = "#0A0A0AFF"
+text = "#FFFFFFFF"
+text_unfocused = "#999999FF"
+close = "#DDDDDDFF"
+close_glyph = "#0F0F0FFF"
+close_glyph_hover = "#0F0F0FFF"
+maximize = "#DDDDDDFF"
+maximize_glyph = "#0F0F0FFF"
+maximize_glyph_hover = "#0F0F0FFF"
+minimize = "#DDDDDDFF"
+minimize_glyph = "#0F0F0FFF"
+minimize_glyph_hover = "#0F0F0FFF"
+
+[colors.overview]
+background_tint = "#0A0A0A33"
+workspace_background = "#0A0A0A33"
+badge = "#DDDDDDFF"
+
+[colors.tab_bar]
+background = "#0A0A0AFF"
+text = "#999999FF"
+active = "#DDDDDDFF"
+active_text = "#0F0F0FFF"
+active_unfocused = "#2B2B2BFF"
+active_unfocused_text = "#FFFFFFFF"
+urgent = "#FF6B6BFF"
+urgent_text = "#0F0F0FFF"
+
+[input.cursor]
+theme = "Graphite-light-cursors"
