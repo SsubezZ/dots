@@ -7,8 +7,6 @@ killall xdg-desktop-portal &
 sleep 1
 
 /usr/lib/xdg-desktop-portal-hyprland &
-systemctl restart --user pipewire.service &
-systemctl restart --user xdg-desktop-portal-hyprland &
 
 sleep 1
 

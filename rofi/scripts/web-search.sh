@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
-BROWSER="librewolf --new-window"
+BROWSER="/usr/lib/librewolf/librewolf --new-window"
 declare -A SEARCH_ENGINES=(
-    ["Startpage"]="https://www.startpage.com/sp/search?q=<QUERY>"
+  ["Startpage"]="https://www.startpage.com/sp/search?q=<QUERY>"
 	["Google"]="https://www.google.com/search?q=<QUERY>"
 	["Perplexity"]="https://www.perplexity.com/search?q=<QUERY>"
 	["ChatGPT"]="https://chatgpt.com/?q=<QUERY>"
@@ -11,12 +11,13 @@ declare -A SEARCH_ENGINES=(
 	["GitHub"]="https://github.com/search?q=<QUERY>"
 	["Arch Wiki"]="https://wiki.archlinux.org/index.php?search=<QUERY>"
 	["Arch Packages"]="https://archlinux.org/packages/?q=<QUERY>"
-	["Arch AUR"]="https://aur.archlinux.org/packages?SeB=nd&K=<QUERY>"
+	["Artix Packages"]="https://packages.artixlinux.org/packages/?q=<QUERY>"
+  ["AUR"]="https://aur.archlinux.org/packages?SeB=nd&K=<QUERY>"
 	["Twitch"]="https://www.twitch.tv/<QUERY>"
 	["Twitter"]="https://www.twitter.com/<QUERY>"
 )
 
-ENGINE_ORDER=("Startpage" "Google" "Perplexity" "ChatGPT" "YouTube" "DuckDuckGo" "GitHub" "Arch Wiki" "Arch Packages" "Arch AUR" "Twitch" "Twitter")
+ENGINE_ORDER=("Startpage" "Google" "Perplexity" "ChatGPT" "YouTube" "DuckDuckGo" "GitHub" "Arch Wiki" "Arch Packages" "Artix Packages" "AUR" "Twitch" "Twitter")
 
 # Get search query first
 query=$(

@@ -27,7 +27,6 @@ is_recording() {
 
 pause_recording() {
   if ! is_recording; then
-    notify-send -a "Screen Recorder" "Screen Recorder" "No recording is running" -h string:x-canonical-private-synchronous:screenrecord
     return 1
   fi
   pkill -SIGUSR2 -f "gpu-screen-recorder"
@@ -45,7 +44,6 @@ pause_recording() {
 
 resume_recording() {
   if ! is_recording; then
-    notify-send -a "Screen Recorder" "Screen Recorder" "No recording is running" -h string:x-canonical-private-synchronous:screenrecord
     return 1
   fi
   pkill -SIGUSR2 -f "gpu-screen-recorder"
@@ -81,50 +79,55 @@ stop_recording() {
   }
 }
 
+hypr_window_rects() {
+  local scratch_count
+  scratch_count=$(hyprctl clients -j | jq '[.[] | select(.visible and .workspace.type == "special")] | length')
+
+  if [ "$scratch_count" -gt 0 ]; then
+    hyprctl clients -j | jq -r '.[] | select(.visible and .workspace.type == "special") | "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"'
+  else
+    hyprctl clients -j | jq -r '.[] | select(.visible and .workspace.type != "special") | "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"'
+  fi
+}
+
 start_recording() {
   SUFFIX="${1:-screen}"
   local output_file="${SAVE_DIR}/${SCREENCAST_NAME}"
   local monitor
   monitor=$(hyprctl monitors -j | jq -r '.[0].name') || echo eDP-1
 
+  local rects
+  rects=$(hypr_window_rects)
+
   case "$SUFFIX" in
   area)
-    # Get all fullscreen workspaces
-    FULLSCREEN_WORKSPACES="$(hyprctl workspaces -j | jq -r 'map(select(.hasfullscreen) | .id)')"
+    if [ -n "$rects" ]; then
+      region=$(printf '%s\n' "$rects" | slurp -f "%wx%h+%x+%y" || true)
+    else
+      region=$(slurp -f "%wx%h+%x+%y" || true)
+    fi
 
-    # Get all active workspaces on monitors
-    WORKSPACES="$(hyprctl monitors -j | jq -r '
-        [(foreach .[] as $monitor (0; 
-            if $monitor.specialWorkspace.name == "" 
-            then $monitor.activeWorkspace 
-            else $monitor.specialWorkspace 
-            end
-        )).id]
-    ')"
-
-    # Get all relevant windows that are not in fullscreen workspaces or are fullscreen themselves
-    WINDOWS="$(
-      hyprctl clients -j | jq -r \
-        --argjson workspaces "$WORKSPACES" \
-        --argjson fullscreenWorkspaces "$FULLSCREEN_WORKSPACES" \
-        'map(select((([.workspace.id] | inside($workspaces)) and ([.workspace.id] | inside($fullscreenWorkspaces) | not)) or .fullscreen > 0))'
-    )"
-
-    # Build the region string for gpu-screen-recorder
-    region="$(
-      echo "$WINDOWS" |
-        jq -r '.[] | "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"' |
-        slurp -d -f "%wx%h+%x+%y" |
-        xargs
-    )"
-
-    # Check if region is empty
     if [ -z "$region" ]; then
-      notify-send -a "Screen Recorder" "Error: Region selection failed."
       return 1
     fi
 
-    # Start recording the selected region
+    gpu-screen-recorder -w region \
+      -region "$region" \
+      -q ultra -a default_output -k h264 -ac opus -cr full -f 144 \
+      -o "$output_file" &
+    ;;
+
+  window)
+    if [ -z "$rects" ]; then
+      return 1
+    fi
+
+    region=$(printf '%s\n' "$rects" | slurp -r -f "%wx%h+%x+%y" || true)
+
+    if [ -z "$region" ]; then
+      return 1
+    fi
+
     gpu-screen-recorder -w region \
       -region "$region" \
       -q ultra -a default_output -k h264 -ac opus -cr full -f 144 \
@@ -140,7 +143,7 @@ start_recording() {
 
   sleep 1
   if ! is_recording; then
-    notify-send -a "Screen Recorder" "Failed to start recording"
+    notify-send -e -a "Screen Recorder" "Failed to start recording"
     exit 1
   fi
 
@@ -158,7 +161,6 @@ start_recording() {
 
 toggle_recording_state() {
   if ! is_recording; then
-    notify-send -a "Screen Recorder" "Screen Recorder" "No recording is running" -h string:x-canonical-private-synchronous:screenrecord
     return 1
   fi
 
@@ -174,14 +176,12 @@ toggle_recording() {
   if ! is_recording; then
     case "$suffix" in
     toggle)
-      notify-send -a "Screen Recorder" "Screen Recorder" "No recording is running" -h string:x-canonical-private-synchronous:screenrecord
-      return 1
+      start_recording screen
       ;;
-    area | screen | "")
+    area | window | screen | "")
       start_recording "${suffix:-screen}"
       ;;
     *)
-      notify-send -a "Screen Recorder" "Invalid command: $suffix"
       return 1
       ;;
     esac
@@ -191,7 +191,6 @@ toggle_recording() {
   case "$suffix" in
   toggle) toggle_recording_state ;;
   stop | "") stop_recording ;;
-  *) notify-send -a "Screen Recorder" "Invalid command: $suffix" ;;
   esac
 }
 

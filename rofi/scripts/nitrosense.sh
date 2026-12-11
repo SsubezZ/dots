@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 
-SCRIPT_PATH="$HOME/.config/hypr/scripts/nitrosense"
+SCRIPT_PATH="$(realpath $HOME/.config/scripts/hardware/nitrosense)"
 THEME_KEYBIND='configuration {show-icons: false;} window {width: 300px;} inputbar {enabled: false;} element-text {vertical-align: 0.50; horizontal-align: 0.50;} mode-switcher {enabled: false;}'
-THEME_WAYBAR='configuration {show-icons: false;} window {location: north east; x-offset: -236; y-offset: 2; width: 250px;} inputbar {enabled: false;} element-text {vertical-align: 0.50; horizontal-align: 0.50;} mode-switcher {enabled: false;}'
+THEME_WAYBAR_RIGHT='configuration {show-icons: false;} window {location: north east; x-offset: -232; y-offset: 0; width: 250px;} inputbar {enabled: false;} element-text {vertical-align: 0.50; horizontal-align: 0.50;} mode-switcher {enabled: false;}'
+THEME_WAYBAR_LEFT='configuration {show-icons: false;} window {location: north west; x-offset: 135; y-offset: 0; width: 250px;} inputbar {enabled: false;} element-text {vertical-align: 0.50; horizontal-align: 0.50;} mode-switcher {enabled: false;}'
 THEME_KEYBIND_PER='configuration {show-icons: false;} window {width: 300px;} listview {enabled: false;} mode-switcher {enabled: false;} element {enabled: false;}'
-THEME_WAYBAR_PER='configuration {show-icons: false;} window {location: north east; x-offset: -236; y-offset: 2; width: 300px;} listview {enabled: false;} mode-switcher {enabled: false;} element {enabled: false;}'
+THEME_WAYBAR_PER_RIGHT='configuration {show-icons: false;} window {location: north east; x-offset: -232; y-offset: 0; width: 300px;} listview {enabled: false;} mode-switcher {enabled: false;} element {enabled: false;}'
+THEME_WAYBAR_PER_LEFT='configuration {show-icons: false;} window {location: north west; x-offset: 135; y-offset: 0; width: 300px;} listview {enabled: false;} mode-switcher {enabled: false;} element {enabled: false;}'
 
 runpk() {
-	pkexec "$SCRIPT_PATH" "$@"
+	sudo "$SCRIPT_PATH" "$@" || pkexec "$SCRIPT_PATH" "$@"
 	return $?
 }
 
@@ -15,9 +17,12 @@ notify() {
 	notify-send -e --app-name="Nitrosense" -i nitroshare "Nitrosense" "$1"
 }
 
-if [[ "${1:-}" == "waybar" ]]; then
-	THEME="$THEME_WAYBAR"
-	THEME_PER="$THEME_WAYBAR_PER"
+if [[ "${1:-}" == "waybar-right" ]]; then
+	THEME="$THEME_WAYBAR_RIGHT"
+	THEME_PER="$THEME_WAYBAR_PER_RIGHT"
+elif [[ "${1:-}" == "waybar-left" ]]; then
+	THEME="$THEME_WAYBAR_LEFT"
+	THEME_PER="$THEME_WAYBAR_PER_LEFT"
 else
 	THEME="$THEME_KEYBIND"
 	THEME_PER="$THEME_KEYBIND_PER"

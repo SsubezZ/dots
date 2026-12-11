@@ -5,9 +5,12 @@ PROCESS="hypridle"
 
 notify() {
   local msg="$1"
-  swayosd-client --custom-message "$msg" --custom-icon "video-display" ||
-    notify-send --app-name "Hypridle" "$msg" -e \
-      -h string:x-canonical-private-synchronous:hypridle
+  notify-send \
+    -e \
+    -a OSD -u low -t 1500 \
+    -h string:x-canonical-private-synchronous:OSD \
+    "" \
+    "$msg"
 }
 
 is_running() {

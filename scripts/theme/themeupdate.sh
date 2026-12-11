@@ -29,7 +29,14 @@ check_updates() {
 
   if [ "$LOCAL" = "$REMOTE" ]; then
     echo "${THEME_NAME} is up to date."
-    return 1
+    echo
+    read -r -p "Do you want to reinstall [yes|no] (Default: yes): " REINSTALL
+    [ -z "$REINSTALL" ] && REINSTALL="yes"
+    if [[ $REINSTALL == 'yes' ]]; then
+      return 0
+    else
+      return 1
+    fi
   elif [ "$LOCAL" = "$BASE" ]; then
     echo "${THEME_NAME} has updates."
     return 0
@@ -41,8 +48,14 @@ check_updates() {
 
 get_theme_options() {
   echo
-  read -r -p "Specify accent variant [blue|purple|pink|red|orange|yellow|green|teal|grey] (Default: grey): " ACCENT
-  [ -z "$ACCENT" ] && ACCENT="grey"
+
+  read -r -p "Specify accent variant [blue|purple|pink|red|orange|yellow|green|teal|grey] (Default: $([ "$THEME_CHOICE" -eq 1 ] && echo grey || echo default)): " ACCENT
+  [ -z "$ACCENT" ] && ACCENT=$([ "$THEME_CHOICE" -eq 1 ] && echo grey || echo default)
+
+  echo
+  read -r -p "Specify theme color [standard|dark|light] (Default: dark light): " COLOR
+  [ -z "$COLOR" ] && COLOR="dark light"
+  IFS=' ' read -r -a COLOR_ARRAY <<<"$COLOR"
 
   echo
   read -r -p "Specify size variant [standard|compact] (Default: compact): " SIZE
@@ -55,6 +68,7 @@ get_theme_options() {
   echo
   read -r -p "Enter tweak(s) for $THEME_NAME [${TWEAKS_OPTIONS}] (Default: rimless normal): " TWEAKS
   [ -z "$TWEAKS" ] && TWEAKS="rimless normal"
+  IFS=' ' read -r -a TWEAKS_ARRAY <<<"$TWEAKS"
 }
 
 install_theme() {
@@ -73,9 +87,9 @@ install_theme() {
   echo -e "\nCreating build directory..."
   mkdir -p "${BASE_DIR}/build"
 
-  IFS=' ' read -r -a TWEAKS_ARRAY <<<"$TWEAKS"
   echo -e "\nInstalling theme with selected options..."
-  if ! suppress_output "$BASE_DIR/install.sh" -d "${BASE_DIR}/build" -t "$ACCENT" -s "$SIZE" --tweaks "$COLORSCHEME" --tweaks "${TWEAKS_ARRAY[@]}"; then
+  cd "$BASE_DIR" || exit 1
+  if ! suppress_output "$BASE_DIR/install.sh" -d "${BASE_DIR}/build" -t "$ACCENT" -c "${COLOR_ARRAY[@]}" -s "$SIZE" --tweaks "$COLORSCHEME" --tweaks "${TWEAKS_ARRAY[@]}"; then
     echo "Installation failed. Exiting."
     exit 1
   fi
@@ -130,6 +144,8 @@ apply_theme() {
   suppress_output killall -q xsettingsd
   suppress_output xsettingsd &
   disown
+
+  suppress_output ~/.config/scripts/theme/gtk.py
 }
 
 THEME_DIR="${HOME}/.themes"
@@ -159,6 +175,7 @@ if check_updates; then
 
   echo -e "\nTheme: $THEME_NAME"
   echo "Accent: $ACCENT"
+  echo "Color: $COLOR_INPUT"
   echo "Size: $SIZE"
   echo "Tweaks: $TWEAKS"
   echo "Colorscheme: $COLORSCHEME"

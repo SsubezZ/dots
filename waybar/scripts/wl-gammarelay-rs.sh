@@ -1,9 +1,30 @@
 #!/usr/bin/env bash
 
+notify() {
+  notify-send \
+    -e \
+    -a OSD -u low -t 1500 \
+    -h string:x-canonical-private-synchronous:OSD \
+    -h "int:value:$2" \
+    "" \
+    "$(printf '<tt>%-23s%5d</tt>' "$1" "$3")"
+}
+
+percent() {
+  awk -v v="$1" 'BEGIN {
+    p = v * 100 + 0.5
+    if (p < 0) p = 0
+    if (p > 100) p = 100
+    printf "%d", p
+  }'
+}
+
 queryBright() {
   local BRIGHT
   BRIGHT=$(busctl --user get-property rs.wl-gammarelay / rs.wl.gammarelay Brightness | cut -d ' ' -f2 | xargs)
-  swayosd-client --custom-icon "daytime-sunset-symbolic" --custom-progress "$BRIGHT"
+  local pct
+  pct=$(percent "$BRIGHT")
+  notify "Brightness" "$pct" "$pct"
 }
 
 queryTemp() {
@@ -11,7 +32,9 @@ queryTemp() {
   TEMP_R=$(busctl --user get-property rs.wl-gammarelay / rs.wl.gammarelay Temperature | cut -d ' ' -f2 | xargs)
   TEMP_N=$(awk -v v="$TEMP_R" 'BEGIN {printf "%.2f", (v-1000)/9000}')
 
-  swayosd-client --custom-icon "night-light-symbolic" --custom-progress "$TEMP_N"
+  local pct
+  pct=$(percent "$TEMP_N")
+  notify "Temperature" "$pct" "$TEMP_R"
 }
 
 if [[ ${1} == "brightness" ]]; then

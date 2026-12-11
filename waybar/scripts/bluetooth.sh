@@ -212,6 +212,6 @@ show_menu() {
 }
 
 # Rofi command to pipe into, can add any options here
-_rofi() { rofi -dmenu -theme-str 'configuration {show-icons: false;} window {location: north east; x-offset: -236; y-offset: 2; width: 275px;} listview {columns: 1;} element-text {vertical-align: 0.50; horizontal-align: 0.50;} inputbar {enabled: false;} mode-switcher {enabled: false;}' -markup-rows -i "$@"; }
+_rofi() { rofi -dmenu -theme-str 'configuration {show-icons: false;} window {location: north east; x-offset: -232; y-offset: 0; width: 275px;} listview {columns: 1;} element-text {vertical-align: 0.50; horizontal-align: 0.50;} inputbar {enabled: false;} mode-switcher {enabled: false;}' -markup-rows -i "$@"; }
 
 show_menu

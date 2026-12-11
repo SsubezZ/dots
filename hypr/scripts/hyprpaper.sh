@@ -3,7 +3,9 @@
 CONFIG_FILE="$HOME/.config/hypr/wallpapers/wallpapers.conf"
 LINK_DIR="$HOME/.config/hypr/wallpapers"
 
-pgrep -x hyprpaper >/dev/null || hyprpaper &
+if ! pgrep -x hyprpaper >/dev/null; then
+  setsid hyprpaper >/dev/null 2>&1 &
+fi
 
 sleep 1
 
@@ -14,7 +16,7 @@ while IFS='=' read -r monitor wallpaper; do
   # Skip invalid lines
   [[ -z "$monitor" || -z "$wallpaper" ]] && continue
 
-  hyprctl hyprpaper reload "$monitor,$wallpaper"
+  hyprctl hyprpaper wallpaper "$monitor,$wallpaper"
 
   # Create symlink
   link_path="$LINK_DIR/background_${monitor}"

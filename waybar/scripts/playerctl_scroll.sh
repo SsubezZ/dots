@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
 
 get_metadata() {
-	playerctl -i firefox -a metadata --format '{"title":"{{title}}","artist":"{{artist}}","status":"{{status}}"}'
+	playerctl -i firefox,brave -a metadata --format '{"title":"{{title}}","artist":"{{artist}}","status":"{{status}}"}'
 }
 
 check_players() {
 	# Check if any players are running, excluding 'firefox'
-	playerctl -l 2>/dev/null | grep -q -v firefox
+	playerctl -l 2>/dev/null | grep -q -Ev 'firefox|brave'
 }
 
 max_length=16
 scroll_speed=2
 scroll_interval=0.25
 front_separator=""
-back_separator="  "
+back_separator="   "
 last_metadata=""
 current_metadata=""
 scroll_title=""
