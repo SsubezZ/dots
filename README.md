@@ -1,41 +1,53 @@
-# hyprland-dots
+<sub><a href="https://github.com/SsubezZ/dots/tree/semi-old">semi-old</a> · <a href="https://github.com/SsubezZ/dots/tree/old-looks">very-old</a></sub>
+# dots
+<img width="1920" height="2160" alt="main" src="https://github.com/user-attachments/assets/152e5ee0-2ef0-4d82-9077-8fcd8c5794a6" />
 
-![main](https://github.com/user-attachments/assets/ee8dd075-9c05-4c1d-89d2-8afe3693088e)
-
-![nvim_browser](https://github.com/user-attachments/assets/755e13e8-e61a-46e2-b174-fc23f9b229eb)
+<img width="1920" height="1080" alt="all" src="https://github.com/user-attachments/assets/3ee36f38-f27f-4eb0-ae38-bce77a60feca" />
 
 ## waybar
 
-![waybar](https://github.com/user-attachments/assets/d8096b12-040a-4855-827a-210e8da0a077)
+https://github.com/user-attachments/assets/71be47ec-2807-4b34-b345-2bd1b654631c
 
 ## rofi
-
-![rofi_all](https://github.com/user-attachments/assets/1b9115dc-2826-4227-ab71-cf9cf46a7498)
+<img width="1920" height="1080" alt="rofi" src="https://github.com/user-attachments/assets/1b9115dc-2826-4227-ab71-cf9cf46a7498" />
 
 ## neovim
-
-![neovim](https://github.com/user-attachments/assets/4298f0ee-a46f-49f9-a8a0-35021b928a11)
+<img width="1920" height="2160" alt="nvim" src="https://github.com/user-attachments/assets/d611d915-3e81-43b3-865c-4498b7615e3f" />
 
 ## librewolf
 
-![browser](https://github.com/user-attachments/assets/a8e4f42e-ad03-47e4-89de-9402756eb95f)
-
-| Themes                                                                  |
-| ----------------------------------------------------------------------- |
-| [dark](https://addons.mozilla.org/en-US/firefox/addon/graphite-black/)  |
-| [light](https://addons.mozilla.org/en-US/firefox/addon/graphite-white/) |
+<img width="1920" height="1080" alt="librewolf" src="https://github.com/user-attachments/assets/867e2070-0348-4aae-bc54-dcf43fb26a33" />
 
 ## spotify
-
-![spicetify](https://github.com/user-attachments/assets/68e8b885-99f6-414b-9115-7518498997af)
+<img width="2137" height="2569" alt="spicetify" src="https://github.com/user-attachments/assets/68e8b885-99f6-414b-9115-7518498997af" />
 
 ## hyprlock
 
-![hyprlock](https://github.com/user-attachments/assets/dbdf8c1e-ea95-4181-97ba-7c992fb8c148)
+<img width="1920" height="1080" alt="hyprlock" src="https://github.com/user-attachments/assets/bf63c371-41da-44e2-aa10-e0226fdf92df" />
 
-## sddm
+## Stack
 
-> [!WARNING]
-> I use autologin now, so sddm configs are deprecated.
+| Role | What I use |
+| --- | --- |
+| Compositor | [Hyprland](https://github.com/hyprwm/Hyprland) / [Umbriel](https://github.com/SsubezZ/umbriel) |
+| Bar | [Waybar](https://github.com/Alexays/Waybar) |
+| Launcher | [Rofi](https://github.com/davatorium/rofi) |
+| Notifications | [mako-boi](https://github.com/SsubezZ/mako-boi) |
+| Screen frame | [roundframe](https://github.com/SsubezZ/roundframe) |
+| Terminal | [Alacritty](https://github.com/alacritty/alacritty) |
+| Shell | Zsh + Oh My Zsh |
+| Editor | [Neovim](https://github.com/neovim/neovim) |
+| Browser | [LibreWolf](https://librewolf.net) + [ThemeBoi](https://addons.mozilla.org/en-US/firefox/addon/themeboi/) ([userChrome](librewolf/)) |
+| Music | Spotify + [Spicetify](https://github.com/spicetify/cli) |
+| Video | [mpv](https://github.com/mpv-player/mpv) + [uosc](https://github.com/tomasklaen/uosc) |
+| File manager | [Luciole](https://github.com/noctalia-dev/luciole) / Nemo |
+| Clipboard | wl-clipboard + [cliphist](https://github.com/sentriz/cliphist) |
+| Screenshots | grim + slurp |
+| Screen recording | [gpu-screen-recorder](https://git.dec05eba.com/gpu-screen-recorder) |
+| Idle / Lock | [hypridle](https://github.com/hyprwm/hypridle) + [hyprlock](https://github.com/hyprwm/hyprlock) |
+| Theme generation | [gtk.py](scripts/theme/gtk.py) (GTK colors → dotfiles) |
 
-![sddm](https://github.com/user-attachments/assets/b225bd2c-8507-4996-b1f2-94db17fd5eeb)
+## Old branches
+
+- [semi-old](https://github.com/SsubezZ/dots/tree/semi-old)
+- [old-looks](https://github.com/SsubezZ/dots/tree/old-looks)
