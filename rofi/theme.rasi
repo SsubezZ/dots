@@ -3,7 +3,7 @@
 
 
 * {
-  border-radius:               8px;
+  border-radius:               12px;
 }
 
 /*****----- Main Window -----*****/
@@ -172,6 +172,7 @@ element-icon {
   cursor:                      inherit;
   vertical-align:              0.50;
   horizontal-align:            0.50;
+  border-radius:               0;
 }
 element-text {
   background-color:            transparent;

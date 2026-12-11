@@ -1,6 +1,6 @@
 configuration {
   show-icons:                 false;
-  font:                       "Fira Sans Regular 11";
+  font:                       "Open Sans Regular 10";
   display-drun:               "Apps";
   display-run:                "Run";
   display-filebrowser:        "Files";
@@ -16,5 +16,5 @@ configuration {
 @theme "~/.config/rofi/theme.rasi"
 
 * {
-  border-radius:               8px;
+  border-radius:               12px;
 }
