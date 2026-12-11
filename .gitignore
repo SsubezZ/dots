@@ -1,1 +1,4 @@
-monitors.conf
+hypr/monitors.lua
+hypr/wallpapers/background_*
+__pycache__/
+*.pyc
