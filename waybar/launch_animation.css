@@ -3,19 +3,19 @@
   transition: padding 0.25s linear;
 }
 
-window.HDMI-A-1 #workspaces {
+window.two #workspaces {
   opacity: 0;
-  margin: 0;
+  margin: 2px 0;
   animation:
     workspaces 0.15s linear 0.25s forwards,
     module_expand 0.25s linear 0.35s forwards;
 }
 
 #clock,
-window.eDP-1 #custom-menu,
-window.eDP-1 #custom-distro,
-window.eDP-1 #custom-notification,
-window.HDMI-A-1 #pulseaudio {
+window.one #custom-menu,
+window.one #custom-distro,
+window.one #custom-notification,
+window.two #pulseaudio {
   padding: 0;
   opacity: 0;
   animation:
@@ -24,17 +24,17 @@ window.HDMI-A-1 #pulseaudio {
 }
 
 /* <<--< PHASE 2 >-->> */
-window.eDP-1 #workspaces,
-window.HDMI-A-1 #taskbar {
+window.one #workspaces,
+window.two #taskbar {
   opacity: 0;
-  margin: 0;
+  margin: 2px 0;
   animation:
     workspaces 0.15s linear 0.5s forwards,
     module_expand 0.25s linear 0.6s forwards;
 }
 
-window.HDMI-A-1 #window,
-window.eDP-1 #memory {
+window.two #window:not(.empty),
+window.one #memory {
   padding: 0;
   opacity: 0;
   animation:
@@ -44,8 +44,8 @@ window.eDP-1 #memory {
 
 /* <<--< PHASE 3 >-->> */
 
-window.eDP-1 #window,
-window.eDP-1 #network {
+window.one #window:not(.empty),
+window.one #network {
   padding: 0;
   opacity: 0;
   animation:
@@ -54,7 +54,7 @@ window.eDP-1 #network {
 }
 /* <<--< PHASE 4 >-->> */
 
-window.eDP-1 #battery {
+window.one #battery {
   padding: 0;
   opacity: 0;
   animation:
@@ -62,14 +62,14 @@ window.eDP-1 #battery {
     module_expand 0.25s linear 1.1s forwards;
 }
 
-window.eDP-1 #battery.plugged {
+window.one #battery.plugged {
   animation:
     module_in 0.25s linear 1s forwards,
     module_expand 0.25s linear 1.1s forwards,
     gradient 5s linear infinite reverse;
 }
 
-window.eDP-1 #battery.charging {
+window.one #battery.charging {
   animation:
     module_in 0.25s linear 1s forwards,
     module_expand 0.25s linear 1.1s forwards,
@@ -78,7 +78,7 @@ window.eDP-1 #battery.charging {
 
 /* <<--< PHASE 5 >-->> */
 
-window.eDP-1 #pulseaudio {
+window.one #pulseaudio {
   padding: 0;
   opacity: 0;
   animation:
@@ -88,9 +88,17 @@ window.eDP-1 #pulseaudio {
 
 /* <<--< PHASE 6 >-->> */
 
-window.eDP-1 #tray,
-window.eDP-1 #custom-playerctl,
-window.eDP-1 #privacy {
+window.one #tray,
+window.one #custom-playerctl,
+window.one #privacy {
+  padding: 0;
+  opacity: 0;
+  opacity: 0;
+  animation:
+    module_in 0.25s linear 1.5s forwards,
+    module_expand 0.25s linear 1.6s forwards;
+}
+window.one #layout {
   padding: 0;
   opacity: 0;
   opacity: 0;
@@ -116,6 +124,6 @@ window.eDP-1 #privacy {
 @keyframes workspaces {
   to {
     opacity: 1;
-    margin: 0 4px;
+    margin: 2px 4px;
   }
 }

@@ -1,35 +1,38 @@
 [
   {
     "id": 1,
+    "name": "one",
     "layer": "top",
     "position": "top",
-    "output": "eDP-1",
-    "reload_style_on_change": false,
-    "ipc": false,
-    "margin-top": 4,
-    "margin-left": 4,
-    "margin-right": 4,
-
+    // "output": "eDP-1",
+    "reload_style_on_change": true,
+    "ipc": true,
+    "on-sigusr1": "toggle",
+    "on-sigusr2": "reload",
+    // "margin-top": 4,
+    // "margin-left": 4,
+    // "margin-right": 4,
     "modules-left": [
       "group/group-menu",
-      "hyprland/workspaces",
-      "hyprland/window",
+      // "umbriel/workspaces",
+      "group/group-window",
+      "umbriel/window",
     ],
-    "modules-center": ["clock"],
+    "modules-center": [
+      "clock"
+    ],
     "modules-right": [
+      "umbriel/layout",
       "privacy",
       "custom/playerctl",
       "tray",
-      //"wireplumber",
       "group/group-audio",
       "group/group-power",
       "group/group-connection",
       "group/group-vitals",
       "group/group-notification",
     ],
-
     //====================MODULES_LEFT====================
-
     "group/group-menu": {
       "orientation": "horizontal",
       "drawer": {
@@ -38,19 +41,18 @@
       },
       "modules": [
         "custom/menu",
+        // "idle_inhibitor",
         "custom/hypridle",
-        "custom/themechange",
-        "custom/gamemode",
+        "custom/themechange"
+        // "custom/hdmi-a-1",
       ],
     },
-
     "custom/menu": {
       "format": "󰣇",
-      "on-click": "$ROFI 'rofi -show-icons -theme-str \"window {location: north west; x-offset: 4; y-offset: 2;} listview {columns: 2;}\" -show drun -modi run,drun,filebrowser'",
+      "on-click": "$ROFI 'rofi -show-icons -theme-str \"window {location: north west; x-offset: 0; y-offset: 0;} listview {columns: 2;}\" -show drun -modi run,drun,filebrowser'",
       "on-click-right": "$ROFI '$HOME/.config/rofi/scripts/power-menu.sh waybar'",
       "tooltip": false,
     },
-
     "idle_inhibitor": {
       "format": "{icon}",
       "format-icons": {
@@ -62,7 +64,6 @@
       "tooltip-format-deactivated": " Not Idle Inhibited",
       "on-click-right": "hyprlock",
     },
-
     "custom/hypridle": {
       "format": "{}",
       "return-type": "json",
@@ -71,37 +72,52 @@
       "signal": 10,
       "on-click": "~/.config/waybar/scripts/hypridle.sh toggle",
     },
-
     "custom/themechange": {
       "signal": 8,
       "restart-interval": 1,
       "format": "{}",
       "return-type": "json",
       "exec": "cat $HOME/.local/state/._state_themechange.txt 2>/dev/null || echo '{\"text\": \"\", \"tooltip\": \"Switch to Light\"}'",
-      "on-click": "$HOME/.config/hypr/scripts/themechange.sh",
-      "on-click-right": "$HOME/.config/hypr/scripts/hotreload.sh",
+      "on-click": "$HOME/.config/scripts/theme/themechange.sh",
+      "on-click-right": "$ROFI $HOME/.config/rofi/scripts/theme.sh waybar",
       "tooltip": true,
     },
-
-    "custom/gamemode": {
-      "signal": 8,
-      "restart-interval": 0,
+    "custom/hdmi-a-1": {
       "format": "{}",
       "return-type": "json",
-      "exec": "cat $HOME/.local/state/._state_gamemode.txt 2>/dev/null || echo '{\"text\": \"󰖻\", \"tooltip\": \"Gamemode OFF\"}'",
-      "on-click": "$HOME/.config/hypr/scripts/gamemode.sh",
-      "tooltip": true,
+      "exec": "$HOME/.config/waybar/scripts/monitor.sh",
+      "interval": 5,
+      "signal": 11, // SIGRTMIN+11 for manual refresh
+      "on-click": "$HOME/.config/waybar/scripts/monitor.sh toggle",
+      "on-click-right": "$HOME/.config/waybar/scripts/monitor.sh reset",
+      "on-click-middle": "$HOME/.config/waybar/scripts/monitor.sh mirror",
     },
-
-    "hyprland/workspaces": {
-      "persistent-workspaces": {
-        "1": [],
-        "2": [],
-        "3": [],
-        "4": [],
-        "5": [],
-        "6": [],
+    // "power-profiles-daemon": {
+    //   "format": "{icon}",
+    //   "tooltip": true,
+    //   "tooltip-format": "Profile {profile}",
+    //   "format-icons": {
+    //     "default": "",
+    //     "performance": "",
+    //     "balanced": "",
+    //     "power-saver": "",
+    //   },
+    // },
+    "group/group-window": {
+      "orientation": "horizontal",
+      "drawer": {
+        "transition-duration": 500,
+        "transition-left-to-right": true,
+        "children-class": "group-child",
       },
+      "modules": [
+        "umbriel/workspaces",
+        "custom/terminal",
+        "custom/explorer",
+        "custom/browser",
+      ],
+    },
+    "umbriel/workspaces": {
       "format": "{icon}",
       "format-icons": {
         "1": "",
@@ -115,37 +131,41 @@
         "9": "",
         "10": "",
         "default": "",
-        "OVERVIEW": "",
-        "minimize": "",
-        "btop": "",
       },
-      "on-click": "activate",
-      "on-double-click": "hyprctl dispatch togglespecialworkspace magic",
-      "on-scroll-up": "hyprctl dispatch workspace m+1",
-      "on-scroll-down": "hyprctl dispatch workspace m-1",
-      "show-special": true,
-      "ignore-workspaces": ["special:magic", "special:magic2"],
+      "workspace-taskbar": {
+        "enable": false,
+        "icon-size": 8,
+      },
+      "enable-bar-scroll": true,
+      "reverse-scroll": false,
+      "on-click-right": "umbriel msg scratchpad-toggle magick",
+      "on-double-click": "umbriel msg overview-toggle"
     },
-
-    "hyprland/window": {
+    "umbriel/window": {
       "format": "{title}",
       "icon": true,
-      "max-length": 50,
-      "rewrite": {
-        // "(.*) — LibreWolf": "LibreWolf",
-        // "LibreWolf Private Browsing": "LibreWolf Private",
-        // "(.*) — LibreWolf Private Browsing": "LibreWolf Private",
-        "(.*) - Discord": "Discord",
-        "OBS (.*)": "OBS",
-      },
-      "separate-outputs": true,
-      "on-click": "$ROFI 'rofi -show-icons -theme-str \"window {location: north west; width: 600px; x-offset: 213; y-offset: 2;}\" -show window -modi window'",
-      "on-click-right": "hyprctl dispatch killactive",
-      "on-click-middle": "hyprctl dispatch fullscreenstate 1",
-      "on-scroll-up": "hyprctl dispatch movefocus r",
-      "on-scroll-down": "hyprctl dispatch movefocus l",
+      "icon-size": 16,
+      "max-length": 32,
+      "on-click": "$ROFI 'rofi -show-icons -theme-str \"window {location: north west; width: 600px; x-offset: 202; y-offset: 0;}\" -show window -modi window'",
+      "on-click-right": "umbriel msg window-close"
     },
-
+    "custom/browser": {
+      "format": "",
+      "on-click": "librewolf",
+      "on-click-right": "brave",
+      "tooltip-format": "Browser",
+    },
+    "custom/explorer": {
+      "format": "",
+      "on-click": "xdg-open ~",
+      "tooltip-format": "File Explorer",
+    },
+    "custom/terminal": {
+      "format": "",
+      "on-click": "alacritty",
+      "on-click-right": "ghostty",
+      "tooltip-format": "Terminal",
+    },
     "wlr/taskbar": {
       "format": "{icon}",
       "all-outputs": true,
@@ -154,11 +174,11 @@
       "tooltip-format": "{title}",
       "on-click": "activate",
       "on-click-right": "close",
-      "ignore-list": ["clock-bg"],
+      "ignore-list": [
+        "clock-bg"
+      ],
     },
-
     //====================MODULES_CENTER====================
-
     "clock": {
       "interval": 1,
       "format": "{:%I:%M:%OS %p  %A  %d %h %Y}",
@@ -181,9 +201,17 @@
         "on-scroll-down": "shift_down",
       },
     },
-
     //====================MODULES_RIGHT====================
-
+    "umbriel/layout": {
+      "format": "{layout}",
+      "format-scrolling": "SCR",
+      "format-dwindle": "DWI",
+      "format-master": "MAS",
+      "format-stacking": "STA",
+      "on-click": "umbriel msg workspace-set-layout toggle dwindle scrolling",
+      "on-click-right": "umbriel msg workspace-set-layout toggle dwindle master",
+      "on-click-middle": "umbriel msg workspace-set-layout toggle dwindle stacking"
+    },
     "privacy": {
       "icon-spacing": 10,
       "icon-size": 14,
@@ -203,7 +231,6 @@
         },
       ],
     },
-
     "custom/playerctl": {
       "format": "{}",
       "return-type": "json",
@@ -216,21 +243,21 @@
       "on-scroll-up": "playerctl -i firefox volume 0.05+",
       "on-scroll-down": "playerctl -i firefox volume 0.05-",
     },
-
     "tray": {
       "icon-size": 15,
       "spacing": 10,
     },
-
     "group/group-audio": {
       "orientation": "horizontal",
       "drawer": {
         "transition-duration": 500,
         "transition-left-to-right": false,
       },
-      "modules": ["pulseaudio#output", "pulseaudio#input"],
+      "modules": [
+        "pulseaudio#output",
+        "pulseaudio#input"
+      ],
     },
-
     "pulseaudio#output": {
       "format": "{icon} {volume}",
       "format-bluetooth": "{icon} {volume} ",
@@ -243,27 +270,35 @@
         "phone": "",
         "portable": "",
         "car": "",
-        "default": ["", "", ""],
+        "default": [
+          "",
+          "",
+          "",
+          ""
+        ],
       },
-      "ignored-sinks": ["Easy Effects Sink"],
-      "on-click": "swayosd-client --output-volume mute-toggle --max-volume 200 || wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-      "on-click-right": "$ROFI 'rofi -theme-str \"configuration {show-icons: false;} window {location: north east; x-offset: -312; y-offset: 2; width: 250px;} listview {columns: 1;} element-text {vertical-align: 0.50; horizontal-align: 0.50;} inputbar {enabled: false;}\" -modes out:$HOME/.config/rofi/scripts/sound-output-port.sh,in:$HOME/.config/rofi/scripts/sound-input-port.sh -show out'",
-      "on-scroll-up": "wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 | (swayosd-client --output-volume +1 --max-volume 200 || wpctl set-volume -l '1.5' @DEFAULT_AUDIO_SINK@ 1%+)",
-      "on-scroll-down": "wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 | (swayosd-client --output-volume -1 --max-volume 200 || wpctl set-volume -l '1.5' @DEFAULT_AUDIO_SINK@ 1%-)",
+      "ignored-sinks": [
+        "Easy Effects Sink"
+      ],
+      "on-click": "~/.config/scripts/osd.sh volume sink mute",
+      "on-click-right": "$ROFI 'rofi -theme-str \"configuration {show-icons: false;} window {location: north east; x-offset: -235; y-offset: 0; width: 250px;} listview {columns: 1;} element-text {vertical-align: 0.50; horizontal-align: 0.50;} inputbar {enabled: false;}\" -modes out:$HOME/.config/rofi/scripts/sound-output-port.sh,in:$HOME/.config/rofi/scripts/sound-input-port.sh -show out'",
+      "on-scroll-up": "~/.config/scripts/osd.sh volume sink up",
+      "on-scroll-down": "~/.config/scripts/osd.sh volume sink down",
       "max-volume": 200,
     },
-
     "pulseaudio#input": {
       "format": "{format_source}",
       "format-source": "󰍬 {volume}",
       "format-source-muted": "󰍭 {volume}",
-      "ignored-sinks": ["Easy Effects Sink", "Analog Stereo Output"],
-      "on-click": "swayosd-client --input-volume mute-toggle || wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
-      "on-click-right": "$ROFI 'rofi -theme-str \"configuration {show-icons: false;} window {location: north east; x-offset: -388; y-offset: 2; width: 250px;} listview {columns: 1;} element-text {vertical-align: 0.50; horizontal-align: 0.50;} inputbar {enabled: false;}\" -modes out:$HOME/.config/rofi/scripts/sound-output-port.sh,in:$HOME/.config/rofi/scripts/sound-input-port.sh -show in'",
-      "on-scroll-up": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0 | (swayosd-client --input-volume +1 || wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 1%+)",
-      "on-scroll-down": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0 | (swayosd-client --input-volume -1 || wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 1%-)",
+      "ignored-sinks": [
+        "Easy Effects Sink",
+        "Analog Stereo Output"
+      ],
+      "on-click": "~/.config/scripts/osd.sh volume source mute",
+      "on-click-right": "$ROFI 'rofi -theme-str \"configuration {show-icons: false;} window {location: north east; x-offset: -311; y-offset: 0; width: 250px;} listview {columns: 1;} element-text {vertical-align: 0.50; horizontal-align: 0.50;} inputbar {enabled: false;}\" -modes out:$HOME/.config/rofi/scripts/sound-output-port.sh,in:$HOME/.config/rofi/scripts/sound-input-port.sh -show in'",
+      "on-scroll-up": "~/.config/scripts/osd.sh volume source up",
+      "on-scroll-down": "~/.config/scripts/osd.sh volume source down",
     },
-
     "group/group-power": {
       "orientation": "horizontal",
       "drawer": {
@@ -277,7 +312,6 @@
         "backlight",
       ],
     },
-
     "battery": {
       "interval": 2,
       "states": {
@@ -291,109 +325,148 @@
       "format-plugged": " 100",
       "format-full": "󱟢 {capacity}",
       "format-discharging": "{icon} {capacity}",
-      "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
-      "on-click": "$ROFI '$HOME/.config/rofi/scripts/power-options-daemon.sh'",
-      "on-click-right": "power-options-gtk",
-      "on-click-middle": "$ROFI '$HOME/.config/rofi/scripts/nitrosense.sh waybar'",
+      "format-icons": [
+        "󰂎",
+        "󰁺",
+        "󰁻",
+        "󰁼",
+        "󰁽",
+        "󰁾",
+        "󰁿",
+        "󰂀",
+        "󰂁",
+        "󰂂",
+        "󰁹"
+      ],
+      // "on-click": "$ROFI '$HOME/.config/rofi/scripts/power-options-daemon.sh'",
+      "on-click": "$ROFI '$HOME/.config/rofi/scripts/power-profiles-daemon.sh waybar'",
+      // "on-click-right": "$ROFI '$HOME/.config/rofi/scripts/nitrosense.sh waybar-right'",
       "tooltip-format": "{timeTo}\nHealth: {health}%\nPower: {power}",
     },
-
     "backlight": {
       "device": "acpi_video0",
       "format": "{icon} {percent}",
-      "format-icons": ["", "", "", "", "", "", "", "", ""],
-      "on-click": "swayosd-client --brightness 25 || brightnessctl set 25%",
-      "on-double-click": "swayosd-client --brightness 50 || brightnessctl set 50%",
-      "on-scroll-up": "swayosd-client --brightness +2 || brightnessctl set 2%+",
-      "on-scroll-down": "swayosd-client --brightness -2 || brightnessctl set 2%-",
+      // "format-icons": ["", "󰃝", "󰃟", "󰃠"],
+      "format-icons": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "on-click": "brightnessctl set 25% -q && ~/.config/scripts/osd.sh brightness show",
+      "on-click-right": "brightnessctl set 75% -q && ~/.config/scripts/osd.sh brightness show",
+      "on-click-middle": "brightnessctl set 100% -q && ~/.config/scripts/osd.sh brightness show",
+      "on-double-click": "brightnessctl set 50% -q && ~/.config/scripts/osd.sh brightness show",
+      "on-scroll-up": "~/.config/scripts/osd.sh brightness up",
+      "on-scroll-down": "~/.config/scripts/osd.sh brightness down",
       "tooltip-format": "Backlight",
     },
-
     "custom/wl-gammarelay-temperature": {
-      "format": "󰽥 {}",
+      "format": "󰔏 {}",
       "exec": "wl-gammarelay-rs watch {t}",
-      "on-click": "$HOME/.config/hypr/scripts/wl-gammarelay-rs.sh temperature 4500 || busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Temperature q 4500",
-      "on-double-click": "$HOME/.config/hypr/scripts/wl-gammarelay-rs.sh temperature 6500 || busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Temperature q 6500",
-      "on-scroll-up": "$HOME/.config/hypr/scripts/wl-gammarelay-rs.sh temperature up || busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateTemperature n +100",
-      "on-scroll-down": "$HOME/.config/hypr/scripts/wl-gammarelay-rs.sh temperature down || busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateTemperature n -100",
+      // "exec": "sleep 5 && wl-gammarelay --subscribe Temperature",
+      "on-click": "$HOME/.config/waybar/scripts/wl-gammarelay-rs.sh temperature 4500 || busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Temperature q 4500",
+      "on-double-click": "$HOME/.config/waybar/scripts/wl-gammarelay-rs.sh temperature 6500 || busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Temperature q 6500",
+      "on-scroll-up": "$HOME/.config/waybar/scripts/wl-gammarelay-rs.sh temperature up || busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateTemperature n +100",
+      "on-scroll-down": "$HOME/.config/waybar/scripts/wl-gammarelay-rs.sh temperature down || busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateTemperature n -100",
       "tooltip-format": "Temperature",
     },
-
     "custom/wl-gammarelay-brightness": {
       "format": "󰌵 {}",
+      // "format-icons": ["󰛩", "󱩎", "󱩏", "󱩐", "󱩑", "󱩒", "󱩓", "󱩔", "󱩕", "󱩖", "󰛨"],
       "exec": "wl-gammarelay-rs watch {bp}",
-      "on-click": "$HOME/.config/hypr/scripts/wl-gammarelay-rs.sh brightness 0.8 || busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Brightness d 0.8",
-      "on-double-click": "$HOME/.config/hypr/scripts/wl-gammarelay-rs.sh brightness 1 ||busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Brightness d 1",
-      "on-scroll-up": "$HOME/.config/hypr/scripts/wl-gammarelay-rs.sh brightness up || busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateBrightness d +0.01",
-      "on-scroll-down": "$HOME/.config/hypr/scripts/wl-gammarelay-rs.sh brightness down || busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateBrightness d -0.01",
+      // "exec": "sleep 5 && wl-gammarelay --subscribe Brightness",
+      "on-click": "$HOME/.config/waybar/scripts/wl-gammarelay-rs.sh brightness 0.8 || busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Brightness d 0.8",
+      "on-double-click": "$HOME/.config/waybar/scripts/wl-gammarelay-rs.sh brightness 1 ||busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Brightness d 1",
+      "on-scroll-up": "$HOME/.config/waybar/scripts/wl-gammarelay-rs.sh brightness up || busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateBrightness d +0.01",
+      "on-scroll-down": "$HOME/.config/waybar/scripts/wl-gammarelay-rs.sh brightness down || busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateBrightness d -0.01",
       "tooltip-format": "Brightness",
     },
-
+    // "custom/wl-gammarelay-gamma": {
+    //    "format": "{}% γ",
+    //    "exec": "wl-gammarelay-rs watch {g}",
+    //    "on-click": "busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Temperature q 6500",
+    //    "on-scroll-up": "busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateGamma d +0.02",
+    //    "on-scroll-down": "busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateGamma d -0.02"
+    // },
     "group/group-connection": {
       "orientation": "horizontal",
       "drawer": {
         "transition-duration": 500,
         "transition-left-to-right": false,
       },
-      "modules": ["network", "bluetooth"],
+      // "modules": ["network", "bluetooth"],
+      "modules": [
+        "network"
+      ],
     },
-
     "network": {
       "interval": 1,
+      // "interface": "wlp0s29u1u5 wlp0s26u1u3",
       "format": "󰤮 OFF",
       "format-wifi": "{icon} ON",
-      "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+      "format-icons": [
+        "󰤯",
+        "󰤟",
+        "󰤢",
+        "󰤥",
+        "󰤨"
+      ],
       "format-ethernet": " ON",
       "format-linked": "󰈁 ON",
       "format-disconnected": "󰤮 ON",
       "family": "ipv4",
-      "tooltip-format-wifi": "<span><big><b>{essid}</b></big></span>\t\t\t{ipaddr}\n\t {bandwidthDownBits} |  {bandwidthUpBits}",
+      "tooltip-format-wifi": "<span><big><b>{essid}</b></big></span>\n {bandwidthDownBits} |  {bandwidthUpBits}\n{ipaddr}",
       "tooltip-format-ethernet": "<span><big><b>{ifname}</b></big></span>\t\t\t{ipaddr}\n\t {bandwidthDownBits} |  {bandwidthUpBits}",
+      "tooltip-format-linked": "<span><big><b>{ifname}</b></big></span>\t\t\t{ipaddr}\n\t {bandwidthDownBits} |  {bandwidthUpBits}",
       "on-click": "$ROFI '$HOME/.config/waybar/scripts/wifi.sh'",
-      "on-click-right": "nm-connection-editor",
+      "on-click-right": "$ROFI '$HOME/.config/waybar/scripts/dns.sh'",
     },
-
-    "bluetooth": {
-      "interval": 5,
-      "format": "{status}",
-      "format-on": "󰂯 ON",
-      "format-off": "󰂲 OFF",
-      "format-disabled": "󰂲 OFF",
-      "format-connected": "󰂯 {device_alias}",
-      "format-connected-battery": "󰂯 {device_alias} {device_battery_percentage}%",
-      "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
-      "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
-      "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
-      "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
-      "on-click": "$ROFI '$HOME/.config/waybar/scripts/bluetooth.sh'",
-      "on-click-right": "blueberry",
-    },
-
+    // "bluetooth": {
+    //   "interval": 5,
+    //   "format": "{status}",
+    //   "format-on": "󰂯 ON",
+    //   "format-off": "󰂲 OFF",
+    //   "format-disabled": "󰂲 OFF",
+    //   "format-connected": "󰂯 {device_alias}",
+    //   "format-connected-battery": "󰂯 {device_alias} {device_battery_percentage}%",
+    //   "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+    //   "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+    //   "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+    //   "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
+    //   "on-click": "$ROFI '$HOME/.config/waybar/scripts/bluetooth.sh'",
+    //   "on-click-right": "blueberry",
+    // },
     "group/group-vitals": {
       "orientation": "horizontal",
       "drawer": {
         "transition-duration": 500,
         "transition-left-to-right": false,
       },
-      "modules": ["memory", "cpu"],
+      "modules": [
+        "memory",
+        "cpu"
+      ],
     },
-
     "cpu": {
       "interval": 2,
-      "format": " {}%",
+      "format": " {usage}%",
       "max-length": 10,
       "on-click": "",
     },
-
     "memory": {
       "interval": 2,
       "format": " {used:0.1f}GiB",
       "max-length": 10,
       "tooltip-format": "Swap: {swapUsed:0.1f}GiB",
-      "on-click": "resources",
-      "on-click-right": "missioncenter",
+      "on-click-right": "resources",
+      "on-click-middle": "missioncenter",
     },
-
     "group/group-notification": {
       "orientation": "horizontal",
       "drawer": {
@@ -405,139 +478,149 @@
         "custom/ocr",
         "custom/screenrecord",
         "custom/hyprpicker",
-        "custom/grimblast",
+        "custom/screenshot",
       ],
     },
-
+    // "custom/notification": {
+    //   "tooltip": false,
+    //   "format": "{icon}<span><sup>{0}</sup></span>",
+    //   "format-icons": {
+    //     "notification": "",
+    //     "none": "",
+    //     "dnd-notification": "",
+    //     "dnd-none": "",
+    //     "inhibited-notification": "",
+    //     "inhibited-none": "",
+    //     "dnd-inhibited-notification": "",
+    //     "dnd-inhibited-none": "",
+    //   },
+    //   "return-type": "json",
+    //   "exec-if": "which swaync-client",
+    //   "exec": "swaync-client -swb",
+    //   "on-click": "swaync-client -t -sw",
+    //   "on-click-right": "swaync-client -d -sw",
+    //   "escape": true,
+    // },
     "custom/notification": {
       "tooltip": false,
-      "format": "{icon}<span><sup>{0}</sup></span>",
+      "format": "{icon}<span><sup>{text}</sup></span>",
       "format-icons": {
         "notification": "",
-        "none": "",
-        "dnd-notification": "",
-        "dnd-none": "",
-        "inhibited-notification": "",
-        "inhibited-none": "",
-        "dnd-inhibited-notification": "",
-        "dnd-inhibited-none": "",
+        "dnd": ""
       },
       "return-type": "json",
-      "exec-if": "which swaync-client",
-      "exec": "swaync-client -swb",
-      "on-click": "swaync-client -t -sw",
-      "on-click-right": "swaync-client -d -sw",
-      "escape": true,
+      // "exec-if": "which mako",
+      "exec": "/home/subez/.config/waybar/scripts/mako.sh",
+      "on-click": "makoctl center toggle",
+      "on-click-right": "makoctl dnd toggle",
+      "on-click-middle": "makoctl dismiss -c",
+      "interval": 1,
+      "escape": false
     },
-
-// "wireplumber": {
-//   "format": "{icon} {volume}",
-//   "format-bluetooth": "{volume} {icon}",
-//   "format-bluetooth-muted": "{icon}",
-//   "format-muted": "  {volume}",
-//   "format-icons": {
-//     "headphone": "",
-//     "hands-free": "󱡏",
-//     "headset": "",
-//     "default": ["", "", ""]
-//   },
-//   "on-click": "swayosd-client --input-volume mute-toggle",
-//   "on-click-right": "pkill rofi || rofi -modes out:$HOME/.config/rofi/scripts/sound-output-port.sh,in:$HOME/.config/rofi/scripts/sound-input-port.sh -show in",
-//   "on-scroll-up": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0 | swayosd-client --input-volume +1 --max-volume 150",
-//   "on-scroll-down": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0 | swayosd-client --input-volume -1 --max-volume 150",
-//   "max-volume": 150,
-//   "scroll-step": 2
-// },
-
-  "format-icons": ["󰃞","󰃝","󰃟","󰃠"],
-
-// "custom/wl-gammarelay-gamma": {
-//    "format": "{}% γ",
-//    "exec": "wl-gammarelay-rs watch {g}",
-//    "on-click": "busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Temperature q 6500",
-//    "on-scroll-up": "busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateGamma d +0.02",
-//    "on-scroll-down": "busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateGamma d -0.02"
-// },
+    // "custom/wl-gammarelay-gamma": {
+    //    "format": "{}% γ",
+    //    "exec": "wl-gammarelay-rs watch {g}",
+    //    "on-click": "busctl --user set-property rs.wl-gammarelay / rs.wl.gammarelay Temperature q 6500",
+    //    "on-scroll-up": "busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateGamma d +0.02",
+    //    "on-scroll-down": "busctl --user -- call rs.wl-gammarelay / rs.wl.gammarelay UpdateGamma d -0.02"
+    // },
     "custom/hyprpicker": {
       "format": "",
-      "on-click": "$HOME/.config/hypr/scripts/hyprpicker.sh hex",
-      "on-click-right": "$HOME/.config/hypr/scripts/hyprpicker.sh rgb",
-      "on-click-middle": "$HOME/.config/hypr/scripts/hyprpicker.sh hsv",
+      "on-click": "$HOME/.config/scripts/colorpicker.sh hex",
+      "on-click-right": "$HOME/.config/scripts/colorpicker.sh rgb",
+      "on-click-middle": "$HOME/.config/scripts/colorpicker.sh hsv",
       "tooltip": true,
       "tooltip-format": "Hyprpicker",
       "escape": true,
     },
-
-    "custom/grimblast": {
+    "custom/screenshot": {
       "format": "",
-      "on-click": "$HOME/.config/hypr/scripts/screenshot.sh area",
-      "on-click-right": "$HOME/.config/hypr/scripts/screenshot.sh screen",
-      "on-click-middle": "$HOME/.config/hypr/scripts/screenshot.sh screens",
+      "on-click": "$HOME/.config/umbriel/scripts/screenshot_umbriel.sh area",
+      "on-click-right": "$HOME/.config/umbriel/scripts/screenshot_umbriel.sh screen",
+      "on-click-middle": "$HOME/.config/umbriel/scripts/screenshot_umbriel.sh window",
       "tooltip": true,
       "tooltip-format": "Screenshot",
       "escape": true,
     },
-
     "custom/ocr": {
       "format": "",
-      "on-click": "$HOME/.config/hypr/scripts/ocr.sh",
+      "on-click": "$HOME/.config/scripts/ocr.sh",
       "tooltip": true,
       "tooltip-format": "OCR",
       "escape": true,
     },
-
     "custom/screenrecord": {
       "format": "",
-      "on-click": "$HOME/.config/hypr/scripts/screenrecord.sh",
-      "on-click-right": "$HOME/.config/hypr/scripts/screenrecord.sh area",
-      "on-click-middle": "$HOME/.config/hypr/scripts/screenrecord.sh toggle",
+      "on-click": "$HOME/.config/umbriel/scripts/screenrecord_umbriel.sh toggle",
+      "on-click-right": "$HOME/.config/umbriel/scripts/screenrecord_umbriel.sh area",
+      "on-click-middle": "$HOME/.config/umbriel/scripts/screenrecord_umbriel.sh window",
       "tooltip": true,
       "tooltip-format": "Screenrecord",
       "escape": true,
     },
   },
-
   {
     "id": 2,
+    "name": "two",
     "layer": "top",
     "position": "top",
     "output": "HDMI-A-1",
     "reload_style_on_change": false,
     "ipc": false,
-    "margin-top": 4,
-    "margin-left": 4,
-    "margin-right": 4,
-
-    "modules-left": ["hyprland/workspaces", "hyprland/window"],
-    "modules-center": ["clock"],
-    "modules-right": ["wlr/taskbar", "group/group-audio"],
-
+    // "margin-top": 4,
+    // "margin-left": 4,
+    // "margin-right": 4,
+    "modules-left": [
+      "umbriel/workspaces",
+      "umbriel/window"
+    ],
+    "modules-center": [
+      "clock"
+    ],
+    "modules-right": [
+      "wlr/taskbar",
+      "group/group-audio"
+    ],
     //====================MODULES_LEFT====================
-
-    "hyprland/workspaces": {
+    "umbriel/workspaces": {
       "persistent-workspaces": {
         "7": [],
         "8": [],
       },
       "format": "{icon}",
       "format-icons": {
+        "1": "",
+        "2": "",
+        "3": "",
+        "4": "",
+        "5": "",
+        "6": "",
         "7": "",
         "8": "",
         "9": "",
         "10": "",
-        "default": "",
-        "OVERVIEW": "",
-        "minimize": "",
+        "default": "",
       },
-      "on-click": "activate",
-      "on-double-click": "hyprctl dispatch togglespecialworkspace magic",
-      "on-scroll-up": "hyprctl dispatch workspace m+1",
-      "on-scroll-down": "hyprctl dispatch workspace m-1",
-      "show-special": true,
-      "ignore-workspaces": ["special:magic", "special:magic2"],
+      "workspace-taskbar": {
+        "enable": false,
+        "icon-size": 8,
+      },
+      "enable-bar-scroll": true,
+      "reverse-scroll": false,
+      "on-click-right": "umbriel msg scratchpad-toggle magick",
+      "on-double-click": "umbriel msg overview-toggle"
     },
-
-    "hyprland/window": {
+    "group/group-window": {
+      "orientation": "horizontal",
+      "drawer": {
+        "transition-duration": 500,
+        "transition-left-to-right": false,
+      },
+      "modules": [
+        "umbriel/window"
+      ],
+    },
+    "umbriel/window": {
       "format": "{initialTitle}",
       "icon": true,
       "rewrite": {
@@ -548,15 +631,10 @@
         "OBS (.*)": "OBS",
       },
       "separate-outputs": true,
-      "on-click": "$ROFI 'rofi -show-icons -theme-str \"window {location: north west; width: 600px; x-offset: 76; y-offset: 2;}\" -show window -modi window'",
-      "on-click-right": "hyprctl dispatch killactive",
-      "on-click-middle": "hyprctl dispatch fullscreenstate 1",
-      "on-scroll-up": "hyprctl dispatch movefocus r",
-      "on-scroll-down": "hyprctl dispatch movefocus l",
+      "on-click": "$ROFI 'rofi -show-icons -theme-str \"window {location: north west; width: 600px; x-offset: 202; y-offset: 0;}\" -show window -modi window'",
+      "on-click-right": "umbriel msg window-close"
     },
-
     //====================MODULES_CENTER====================
-
     "clock": {
       "interval": 1,
       "format": "{:%I:%M:%OS %p  %A  %d %h %Y}",
@@ -580,16 +658,17 @@
       },
     },
     //====================MODULES_RIGHT====================
-
     "group/group-audio": {
       "orientation": "horizontal",
       "drawer": {
         "transition-duration": 500,
         "transition-left-to-right": false,
       },
-      "modules": ["pulseaudio#output", "pulseaudio#input"],
+      "modules": [
+        "pulseaudio#output",
+        "pulseaudio#input"
+      ],
     },
-
     "pulseaudio#output": {
       "format": "{icon} {volume}",
       "format-bluetooth": "{icon} {volume} ",
@@ -602,27 +681,35 @@
         "phone": "",
         "portable": "",
         "car": "",
-        "default": ["", "", ""],
+        "default": [
+          "",
+          "",
+          "",
+          ""
+        ],
       },
-      "ignored-sinks": ["Easy Effects Sink"],
-      "on-click": "swayosd-client --output-volume mute-toggle --max-volume 200 || wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-      "on-click-right": "$ROFI 'rofi -theme-str \"configuration {show-icons: false;} window {location: north east; x-offset: -4; y-offset: 2; width: 250px;} listview {columns: 1;} element-text {vertical-align: 0.50; horizontal-align: 0.50;} inputbar {enabled: false;}\" -modes out:$HOME/.config/rofi/scripts/sound-output-port.sh,in:$HOME/.config/rofi/scripts/sound-input-port.sh -show out'",
-      "on-scroll-up": "wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 | (swayosd-client --output-volume +1 --max-volume 200 || wpctl set-volume -l '1.5' @DEFAULT_AUDIO_SINK@ 1%+)",
-      "on-scroll-down": "wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 | (swayosd-client --output-volume -1 --max-volume 200 || wpctl set-volume -l '1.5' @DEFAULT_AUDIO_SINK@ 1%-)",
+      "ignored-sinks": [
+        "Easy Effects Sink"
+      ],
+      "on-click": "~/.config/scripts/osd.sh volume sink mute",
+      "on-click-right": "$ROFI 'rofi -theme-str \"configuration {show-icons: false;} window {location: north west; x-offset: 0; y-offset: 0; width: 250px;} listview {columns: 1;} element-text {vertical-align: 0.50; horizontal-align: 0.50;} inputbar {enabled: false;}\" -modes out:$HOME/.config/rofi/scripts/sound-output-port.sh,in:$HOME/.config/rofi/scripts/sound-input-port.sh -show out'",
+      "on-scroll-up": "~/.config/scripts/osd.sh volume sink up",
+      "on-scroll-down": "~/.config/scripts/osd.sh volume sink down",
       "max-volume": 200,
     },
-
     "pulseaudio#input": {
       "format": "{format_source}",
       "format-source": "󰍬 {volume}",
       "format-source-muted": "󰍭 {volume}",
-      "ignored-sinks": ["Easy Effects Sink", "Analog Stereo Output"],
-      "on-click": "swayosd-client --input-volume mute-toggle || wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
-      "on-click-right": "$ROFI 'rofi -theme-str \"configuration {show-icons: false;} window {location: north east; x-offset: -80; y-offset: 2; width: 250px;} listview {columns: 1;} element-text {vertical-align: 0.50; horizontal-align: 0.50;} inputbar {enabled: false;}\" -modes out:$HOME/.config/rofi/scripts/sound-output-port.sh,in:$HOME/.config/rofi/scripts/sound-input-port.sh -show in'",
-      "on-scroll-up": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0 | (swayosd-client --input-volume +1 || wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 1%+)",
-      "on-scroll-down": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0 | (swayosd-client --input-volume -1 || wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 1%-)",
+      "ignored-sinks": [
+        "Easy Effects Sink",
+        "Analog Stereo Output"
+      ],
+      "on-click": "~/.config/scripts/osd.sh volume source mute",
+      "on-click-right": "$ROFI 'rofi -theme-str \"configuration {show-icons: false;} window {location: north east; x-offset: -76; y-offset: 0; width: 250px;} listview {columns: 1;} element-text {vertical-align: 0.50; horizontal-align: 0.50;} inputbar {enabled: false;}\" -modes out:$HOME/.config/rofi/scripts/sound-output-port.sh,in:$HOME/.config/rofi/scripts/sound-input-port.sh -show in'",
+      "on-scroll-up": "~/.config/scripts/osd.sh volume source up",
+      "on-scroll-down": "~/.config/scripts/osd.sh volume source down",
     },
-
     "wlr/taskbar": {
       "format": "{icon}",
       "max-length": 25,
@@ -632,41 +719,9 @@
       "tooltip-format": "{title}",
       "on-click": "activate",
       "on-click-right": "close",
-      "ignore-list": ["clock-bg"],
+      "ignore-list": [
+        "clock-bg"
+      ],
     },
   },
-{
-  "id": 3,
-  "layer": "top",
-  "position": "bottom",
-  "output": "eDP-1",
-  "ipc": true,
-  "start_hidden": true,
-  "reload_style_on_change": true,
-  "margin-bottom": 4,
-  "margin-left": 4,
-  "margin-right": 4,
-
-  "modules-left": [
-  ],
-  "modules-center": [
-    "wlr/taskbar"
-  ],
-  "modules-right": [
-  ],
-
-"wlr/taskbar": {
-  "format": "{icon}",
-  "max-length": 25,
-  "all-outputs": true,
-  "icon-size": 15,
-  "active-first": false,
-  "tooltip-format": "{title}",
-  "on-click": "activate",
-  "on-click-right": "close",
-  "ignore-list": ["clock-bg"]
-}
-
-
-}
 ]

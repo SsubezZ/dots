@@ -1,5 +1,414 @@
-@import url("./style-dark.css");
+@import url("./launch_animation.css");
+
+@define-color background-alpha   alpha(@theme_bg_color, 0.25);
+@define-color background-beta    alpha(@theme_bg_color, 0.95);
+@define-color border             @borders;
+@define-color accent-bg          @theme_selected_bg_color;
+@define-color accent-fg          @theme_selected_fg_color;
+@define-color text               @theme_text_color;
+@define-color cyan               alpha(#00cccc, 0.75);
+
+* {
+  all: unset;
+  font-family: "Symbols Nerd Font Mono", "Open Sans SemiBold";
+  font-size: 0.9rem;
+  min-height: 0px;
+  border-radius: 12px;
+}
 
 window#waybar {
-  background: @background;
+  background-color: transparent;
 }
+
+#waybar > box {
+  background: @background-beta;
+  color: @text;
+  /* border: 1px solid alpha(@border, 0.75); */
+  transition:
+  background-color 0.25s linear,
+  color 0.25s linear,
+  border-color 0.2s linear;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  border-bottom-left-radius: 0px;
+  border-bottom-right-radius: 0px;
+  box-shadow:
+  -12px 12px 0px 4px black,
+  12px 12px 0px 4px black,
+  -12px -12px 0px 4px black,
+  12px -12px 0px 4px black;
+}
+
+#workspaces button,
+#taskbar button {
+  padding: 2px;
+  color: @text;
+  margin: 3px 3px 3px 0;
+  min-width: 15px;
+
+  text-shadow: 0 1px 2px @background-beta;
+  box-shadow: 0 1px 2px @background-beta;
+
+  border: 1px solid transparent;
+  transition:
+  background-color 0.25s linear,
+  color 0.25s linear,
+  opacity 0.25s linear,
+  border-color 0.2s linear;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+#workspaces button:first-child,
+#taskbar button:first-child {
+  margin: 3px 3px 3px 1px;
+}
+
+#workspaces button:last-child,
+#taskbar button:last-child {
+  margin: 3px 1px 3px 0px;
+}
+
+window#waybar:not(.eDP-1) #workspaces button,
+window#waybar:not(.eDP-1) #taskbar button {
+  padding: 4px;
+}
+
+#workspaces button.active,
+#taskbar button.active,
+#workspaces button.visible:not(.active) {
+  background: @accent-bg;
+  color: @accent-fg;
+  border: 1px solid transparent;
+}
+
+#workspaces button.visible:not(.active),
+#workspaces button:not(.active) {
+  /* opacity: 0.5; */
+}
+
+#workspaces button:hover,
+#taskbar button:hover {
+  opacity: 0.75;
+  border: 1px solid @accent-bg;
+}
+
+#workspaces button:hover:not(.active),
+#taskbar button:hover:not(.active):not(.maximized):not(.fullscreen) {
+  border-color: @accent-bg;
+}
+
+#workspaces button.empty {
+  opacity: 0.35;
+}
+
+#workspaces,
+#taskbar {
+  padding: 0 2px;
+}
+
+#window {
+  transition:
+  background-color 0.15s linear,
+  color 0.25s linear,
+  border-color 0.4s linear,
+  text-shadow 0.05s linear,
+  margin 0.15s ease-in;
+}
+
+#taskbar button.maximized,
+#taskbar button.fullscreen {
+  border-color: @cyan;
+}
+
+#taskbar button.maximized.active,
+#taskbar button.fullscreen.active {
+  background: @cyan;
+}
+
+window#waybar.fullscreen {
+  border-color: @cyan;
+}
+
+window#waybar.fullscreen #window {
+  /* background: @cyan; */
+  /* color: #0f0f0f; */
+  border-color: @cyan;
+  /* text-shadow: none; */
+}
+
+#waybar.fullscreen .module:not(.plugged):not(.charging):not(.Playing) {
+  /* Uncomment this if needed */
+  /* background: @background; */
+}
+
+#waybar.fullscreen #workspaces button:not(.active),
+#waybar.fullscreen
+#taskbar
+button:not(.maximized):not(.fullscreen):not(:hover) {
+  border-color: transparent;
+}
+
+#waybar.fullscreen #workspaces button:hover:not(.active),
+#waybar.swallowing #workspaces button:hover:not(.active) {
+  border-color: @accent-bg;
+}
+
+#custom-umbriel-window.empty,
+window#waybar.empty #window:not(:hover),
+#taskbar.empty {
+  border-color: transparent;
+  background-color: transparent;
+  opacity: 0;
+  margin-left: 0;
+}
+
+window#waybar.swallowing #window {
+  /* background: #d0679d; */
+  /* color: #0f0f0f; */
+  border-color: #d0679d;
+  /* text-shadow: none; */
+}
+
+.module {
+  background: @background-beta 0 0 / 750% 750%;
+  color: @text;
+  padding: 0 10px;
+  margin: 2px 4px;
+  border: 1px solid @border;
+  /* text-shadow: */
+  /*   -1px -1px 2px @background, */
+  /*   1px -1px 2px @background, */
+  /*   -1px 1px 2px @background, */
+  /*   1px 1px 2px @background; */
+  transition:
+  background-color 0.15s linear,
+  color 0.25s linear,
+  border-color 0.25s linear,
+  text-shadow 0.05s linear;
+}
+
+.module:hover:not(#workspaces):not(#taskbar):not(#tray),
+box:hover > .module:not(#workspaces):not(#taskbar):not(#tray) {
+  background: @accent-bg 0 0 / 750% 750%;
+  color: @accent-fg;
+  border: 1px solid @accent-bg;
+  text-shadow: 0 1px 2px @background-beta;
+  box-shadow: 0 2px 2px @background-alpha;
+  transition:
+  background-color 0.25s linear,
+  color 0.25s linear,
+  border-color 0.2s linear,
+  text-shadow 0.05s linear;
+}
+
+#privacy {
+  color: #0f0f0f;
+  margin: 2px 4px;
+  padding: 0 10px;
+  border: 1px solid @border;
+  background-color: #90ceaa;
+}
+
+tooltip {
+  background: @background-beta;
+  color: @text;
+  border: 1px solid @border;
+  text-shadow:
+  -1px -1px 2px @background,
+  1px -1px 2px @background,
+  -1px 1px 2px @background,
+  1px 1px 2px @background;
+  box-shadow:
+  -1px -1px 2px alpha(@border, 0.25),
+  1px -1px 2px alpha(@border, 0.25),
+  -1px 1px 2px alpha(@border, 0.25),
+  1px 1px 2px alpha(@border, 0.25);
+  transition: all 1s ease-out;
+}
+tooltip label {
+  opacity: 1;
+  margin: 0 6px 3px 6px;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    margin-top: -10px;
+  }
+  to {
+    opacity: 1;
+    margin-top: 0px;
+  }
+}
+tooltip,
+tooltip label {
+  animation: fade-in 200ms ease-out;
+}
+#tray menu {
+  background: @background-beta;
+  box-shadow: none;
+  margin: 2px;
+  padding: 5px;
+  border: 1px solid @border;
+}
+
+#tray menu menuitem {
+  padding: 2px 20px 2px 20px;
+  margin: 2px;
+  border: 1px solid transparent;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+  text-shadow: 0 1px 2px @background;
+}
+
+#tray menu menuitem:disabled label {
+  opacity: 0.75;
+}
+
+#tray menu menuitem:hover:not(:disabled) {
+  background-color: @text;
+  color: @accent-fg;
+  /* text-shadow: none; */
+  border-color: @border;
+  margin: 2px;
+}
+
+/* .modules-left { */
+/*   margin-left: -4px; */
+/* } */
+/**/
+/* .modules-right { */
+/*   margin-right: -4px; */
+/* } */
+
+#custom-hdmi-a-1.enabled {
+  background: @accent-bg 0 0 / 750% 750%;
+  color: @accent-fg;
+  border: 1px solid @accent-bg;
+  text-shadow: 0 1px 2px @background-beta;
+}
+
+#pulseaudio,
+#wireplumber,
+#backlight,
+#custom-wl-gammarelay-brightness,
+#battery,
+#network {
+  min-width: 46px;
+}
+
+#custom-wl-gammarelay-temperature {
+  min-width: 55px;
+}
+
+#cpu {
+  min-width: 67px;
+}
+
+#memory {
+  min-width: 72px;
+}
+
+#custom-notification {
+  min-width: 24px;
+  font-size: 12px;
+}
+
+#layout {
+  min-width: 26px;
+}
+
+#custom-playerctl {
+  min-width: 145px;
+  transition:
+  background-color 0.15s linear,
+  color 0.25s linear,
+  border-color 0.2s linear,
+  text-shadow 0.25s linear;
+}
+
+#battery {
+  transition:
+  background-color 0.15s linear,
+  color 0.25s linear,
+  border-color 0.2s linear,
+  text-shadow 0.25s linear;
+}
+
+/* <<--< OTHERS >-->> */
+
+/* #battery.charging, */
+/* #battery.plugged, */
+/* #custom-playerctl.Playing { */
+/*   animation: gradient 5s linear infinite; */
+/* } */
+
+#battery.charging {
+  background: linear-gradient(
+  180deg,
+  /* #90ceaa, */ @accent-bg,
+  @background-beta,
+  @background-beta,
+  /* #90ceaa, */ @accent-bg,
+  /* #90ceaa, */ @accent-bg,
+  @background-beta,
+  @background-beta
+  )
+  0 0 / 750% 750%;
+  text-shadow:
+  -1px -1px 2px black,
+  1px -1px 2px black,
+  -1px 1px 2px black,
+  1px 1px 2px black;
+}
+
+#battery.plugged {
+  background: linear-gradient(
+  180deg,
+  /* #add7ff, */ @accent-bg,
+  @background-beta,
+  @background-beta,
+  /* #add7ff, */ @accent-bg,
+  /* #add7ff, */ @accent-bg,
+  @background-beta,
+  @background-beta
+  )
+  0 0 / 750% 750%;
+  animation: gradient 5s linear infinite reverse;
+  text-shadow:
+  -1px -1px 2px black,
+  1px -1px 2px black,
+  -1px 1px 2px black,
+  1px 1px 2px black;
+}
+
+#custom-playerctl.Playing {
+  background: #add7ff 0 0 / 750% 750%;
+  /* background: alpha(@accent-bg, 1) 0 0 / */
+  /* 750% 750%; */
+  /* text-shadow: none; */
+  text-shadow: 0 1px 5px black;
+  color: #0f0f0f;
+  animation-direction: alternate;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 10% 25%;
+  }
+  25% {
+    background-position: 25% 50%;
+  }
+  75% {
+    background-position: 50% 75%;
+  }
+  100% {
+    background-position: 75% 100%;
+  }
+}
+
