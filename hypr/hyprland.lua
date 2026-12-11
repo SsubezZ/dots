@@ -56,7 +56,7 @@ hl.config({
   general = {
     gaps_in          = 5,
     gaps_out         = 10,
-    border_size      = 1,
+    border_size      = 3,
     layout           = "dwindle",
     resize_on_border = true,
     allow_tearing    = true,
@@ -85,7 +85,7 @@ hl.config({
     },
 
     shadow         = {
-      enabled      = true,
+      enabled      = false,
       range        = 15,
       render_power = 4,
     },
@@ -170,6 +170,7 @@ hl.config({
 })
 
 hl.window_rule({ match = { fullscreen = true }, no_shadow = true })
+hl.window_rule({ match = { focus = false }, no_shadow = true })
 
 -- Animations
 hl.config({ animations = { enabled = true } })
@@ -372,16 +373,20 @@ hl.window_rule({ match = { fullscreen = true }, border_color = "rgba(A6ECF4FF) r
 hl.layer_rule({ match = { namespace = "rofi" }, no_screen_share = false })
 hl.layer_rule({ match = { namespace = "^(waybar)$" }, no_screen_share = false })
 hl.layer_rule({ match = { namespace = "^(swaync-control-center)$" }, no_screen_share = false })
-hl.layer_rule({ match = { namespace = "waybar" }, blur = true })
+hl.layer_rule({ match = { namespace = "waybar|one|two" }, blur = true })
 hl.layer_rule({ match = { namespace = "waybar" }, blur_popups = true })
 hl.layer_rule({ match = { namespace = "rofi" }, blur = true })
 hl.layer_rule({ match = { namespace = "waybar" }, ignore_alpha = 0.7 })
 hl.layer_rule({ match = { namespace = "rofi" }, ignore_alpha = 0.7 })
 hl.layer_rule({ match = { namespace = "swaync-notification-window" }, ignore_alpha = 0.7 })
 hl.layer_rule({ match = { namespace = "swaync-control-center" }, ignore_alpha = 0.7 })
+hl.layer_rule({ match = { namespace = "notifications" }, ignore_alpha = 0.7 })
+hl.layer_rule({ match = { namespace = "mako-center" }, ignore_alpha = 0.7 })
+hl.layer_rule({ match = { namespace = "notifications" }, blur = true })
+hl.layer_rule({ match = { namespace = "mako-center" }, blur = true })
 hl.layer_rule({ match = { namespace = "swaync-notification-window" }, blur = true })
 hl.layer_rule({ match = { namespace = "swaync-control-center" }, blur = true })
-hl.layer_rule({ match = { namespace = "hyprpaper|swaybg" }, animation = "fade" })
+hl.layer_rule({ match = { namespace = "hyprpaper|wallpaper" }, animation = "fade" })
 hl.layer_rule({ match = { namespace = "waybar" }, animation = "slide" })
 hl.layer_rule({ match = { namespace = "rofi" }, animation = "slide top" })
 hl.layer_rule({ match = { namespace = "swaync-control-center" }, animation = "slide top" })
@@ -456,7 +461,7 @@ hl.bind("SUPER + ALT + SHIFT + TAB", hl.dsp.group.prev())
 -- Rofi
 hl.env("ROFI", os.getenv("HOME") .. "/.config/rofi/scripts/rofi.sh")
 local ROFI = os.getenv("HOME") .. "/.config/rofi/scripts/rofi.sh"
-hl.bind("SUPER + Super_L", hl.dsp.exec_cmd("pgrep rofi; pkill -x rofi"))
+-- hl.bind("SUPER + Super_L", hl.dsp.exec_cmd("pgrep rofi; pkill -x rofi"))
 hl.bind("SUPER + A",
   hl.dsp.exec_cmd(ROFI ..
     " \"rofi -show-icons -show drun -modi run,drun,filebrowser -theme-str 'listview {columns: 2;}'\""))
