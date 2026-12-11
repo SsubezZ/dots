@@ -1,0 +1,11 @@
+[Nemo Action]
+Active=true
+Name=Paste Link
+Comment=Paste File(s) Path in clipboard as link in current directory
+Exec=<./paste-link.sh %P>
+Icon-Name=text-plain
+Selection=none
+Extensions=dir;none
+Mimetypes=text/plain;
+EscapeSpaces=true
+

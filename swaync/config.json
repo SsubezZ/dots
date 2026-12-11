@@ -1,14 +1,14 @@
 {
   "$schema": "/etc/xdg/swaync/configSchema.json",
-  "control-center-preferred-output": "eDP-1",
-  "notification-window-preferred-output": "eDP-1",
+  "control-center-preferred-output": "VGA-1",
+  "notification-window-preferred-output": "VGA-1",
   "positionX": "right",
   "positionY": "top",
-  "control-center-margin-top": 2,
-  "control-center-margin-bottom": 4,
-  "control-center-margin-right": 4,
+  "control-center-margin-top": 0,
+  "control-center-margin-bottom": 0,
+  "control-center-margin-right": 0,
   "control-center-margin-left": 0,
-  "control-center-width": 500,
+  "control-center-width": 474,
   "control-center-layer": "overlay",
   "fit-to-screen": true,
   "notification-inline-replies": true,
@@ -24,7 +24,7 @@
   "notification-window-width": 500,
   "keyboard-shortcuts": true,
   "image-visibility": "when-available",
-  "transition-time": 0,
+  "transition-time": -1,
   "hide-on-clear": true,
   "hide-on-action": true,
   "script-fail-notify": true,
@@ -32,7 +32,6 @@
     "title",
     "notifications",
     "volume",
-    "backlight",
     "mpris"
   ],
   "widget-config": {
@@ -56,8 +55,36 @@
       "device": "amdgpu_bl1"
     },
     "mpris": {
-      "image-size": 100,
-      "image-radius": 0
+      "image-size": 100
+    },
+    "buttons-grid": {
+      "buttons-per-row": 2,
+      "actions": [
+        {
+          "label": "WiFi",
+          "type": "toggle",
+          "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && nmcli radio wifi on || nmcli radio wifi off'",
+          "update-command": "sh -c '[[ $(nmcli radio wifi) == \"enabled\" ]] && echo true || echo false'"
+        },
+        {
+          "label": "Ethernet",
+          "type": "toggle",
+          "command": "sh -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && nmcli networking on || nmcli networking off'",
+          "update-command": "sh -c '[[ $(nmcli networking) == \"enabled\" ]] && echo true || echo false'"
+        },
+        {
+          "label": "Dark Mode",
+          "type": "toggle",
+          "command": "~/.config/scripts/theme/themechange.sh",
+          "update-command": "sh -c 'state_file=\"$HOME/.local/state/._state_themechange.txt\"; if [ -f \"$state_file\" ]; then grep -q \"Dark\" \"$state_file\" && echo false || echo true; else echo true; fi'"
+        },
+        {
+          "label": "Caffeine",
+          "type": "toggle",
+          "command": "~/.config/waybar/scripts/hypridle.sh toggle",
+          "update-command": "sh -c 'pgrep -x hypridle >/dev/null && echo false || echo true'"
+        }
+      ]
     }
   }
 }

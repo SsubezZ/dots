@@ -1,0 +1,10 @@
+[Nemo Action]
+Active=true
+Name=Set as Wallpaper
+Comment=Set the selected image as the desktop wallpaper using swaybg
+Exec=<./set-wallpaper-swaybg.sh %F>
+Icon-Name=preferences-desktop-wallpaper
+Selection=s
+Extensions=any;
+Mimetypes=image/*;
+EscapeSpaces=true

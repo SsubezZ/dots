@@ -29,6 +29,9 @@
       "type": "packages",
       "key": "󰏗 PKG",
       "keyColor": "blue",
+      "disabled": [
+        "appimage"
+      ]
     },
     {
       "type": "cpu",
@@ -38,8 +41,8 @@
     {
       "type": "gpu",
       "key": " GPU",
-      "hideType": "integrated",
-      "format": "{1} {2}",
+      // "hideType": "integrated",
+      "format": "{1} {3} {6}",
       "keyColor": "cyan",
     },
     {

@@ -1,7 +1,7 @@
 [general]
 live_config_reload = true
 working_directory = "None"
-import = ["~/.config/alacritty/theme-dark.toml"]
+import = ["~/.config/alacritty/theme.toml"]
 
 [colors.selection]
 background = "CellForeground"
@@ -16,18 +16,18 @@ style = "Beam"
 vi_mode_style = "None"
 
 [font]
-size = 12
+size = 11
 
 [font.normal]
-family = "Fira Code Nerd Font"
+family = "Open Mono Nerd"
 style = "Regular"
 
 [font.bold]
-family = "Fira Code Nerd Font"
+family = "Open Mono Nerd"
 style = "Bold"
 
 [font.italic]
-family = "Fira Code Nerd Font"
+family = "Open Mono Nerd"
 style = "Italic"
 
 [scrolling]
@@ -35,7 +35,7 @@ history = 10000
 multiplier = 5
 
 [window]
-decorations = "none"
+decorations = "full"
 title = "Terminal"
 blur = true
 

@@ -1,0 +1,10 @@
+[Nemo Action]
+Active=true
+Name=Copy Link
+Comment=Copy File(s) Path to Clipboard for Pasting Link Elsewhere
+Exec=<./copy-link.sh %F>
+Icon-Name=text-plain
+Selection=notnone
+Extensions=any;
+Mimetypes=text/plain;
+EscapeSpaces=true

@@ -1,12 +1,17 @@
 return {
 	"hrsh7th/nvim-cmp",
-	opts = {
-		experimental = {
-			ghost_text = false,
-		},
-		window = {
-			completion = require("cmp").config.window.bordered(),
-			documentation = require("cmp").config.window.bordered(),
-		},
-	},
+	event = "InsertEnter",
+	opts = function()
+		local cmp = require("cmp")
+
+		return {
+			experimental = {
+				ghost_text = false,
+			},
+			window = {
+				completion = cmp.config.window.bordered(),
+				documentation = cmp.config.window.bordered(),
+			},
+		}
+	end,
 }

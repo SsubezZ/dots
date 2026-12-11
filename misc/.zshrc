@@ -90,21 +90,37 @@ zshaddhistory() { whence ${${(z)1}[1]} >| /dev/null || return 1 }
 source /home/subez/.aliases
 eval "$(zoxide init zsh)"
 
+_fzf_pkg_args=(
+  --multi
+  --preview-label='alt-p: toggle description, alt-j/k: scroll, tab: multi-select'
+  --preview-label-pos='bottom'
+  --preview-window 'down:65%:wrap'
+  --bind 'alt-p:toggle-preview'
+  --bind 'alt-d:preview-half-page-down,alt-u:preview-half-page-up'
+  --bind 'alt-k:preview-up,alt-j:preview-down'
+)
+
 pkg_install() {
   local query="$1"
-  pkg_name=$(yay -Slq | fzf --multi --preview 'yay -Sii {1}' --preview-window=down:80% --query="$query")
-  if [[ -n "$pkg_name" ]]; then
-    yay -Sy $pkg_name
-    sudo updatedb
+  local pkg_names
+  local fzf_args=("${_fzf_pkg_args[@]}" --preview 'yay -Sii {1}' --color 'pointer:green,marker:green')
+
+  pkg_names=$(yay -Slq | fzf "${fzf_args[@]}" --query="$query")
+
+  if [[ -n "$pkg_names" ]]; then
+    yay -S --noconfirm ${(z)pkg_names}
   fi
 }
 
 pkg_uninstall() {
   local query="$1"
-  pkg_name=$(yay -Qqe | fzf --multi --preview 'yay -Qi {1}' --preview-window=down:80% --query="$query")
-  if [[ -n "$pkg_name" ]]; then
-    yay -Rns $pkg_name
-    sudo updatedb
+  local pkg_names
+  local fzf_args=("${_fzf_pkg_args[@]}" --preview 'yay -Qi {1}' --color 'pointer:red,marker:red')
+
+  pkg_names=$(yay -Qqe | fzf "${fzf_args[@]}" --query="$query")
+
+  if [[ -n "$pkg_names" ]]; then
+    yay -Rns --noconfirm ${(z)pkg_names}
   fi
 }
 
@@ -113,7 +129,6 @@ _pkg_install_completion() {
   packages=(${(f)"$(yay -Slq)"})
   _describe 'package' packages
 }
-
 compdef _pkg_install_completion pkg_install
 
 _pkg_uninstall_completion() {
@@ -121,7 +136,6 @@ _pkg_uninstall_completion() {
   packages=(${(f)"$(yay -Qqe)"})
   _describe 'package' packages
 }
-
 compdef _pkg_uninstall_completion pkg_uninstall
 
 slowfetch() {
@@ -132,8 +146,9 @@ slowfetch() {
     script -q -c "fastfetch --config \"$HOME/.config/fastfetch/for_shell.jsonc\"" /dev/null |
     while IFS= read -r -d "" -n1 char; do
       printf "%s" "$char"
-      sleep 0.000025
+      sleep 0.000001
     done
   '
 }
-if [[ ${EUID} != 0 ]]; then slowfetch; fi
+# if [[ ${EUID} != 0 ]]; then slowfetch; fi
+fastfetch --config "$HOME/.config/fastfetch/for_shell.jsonc"

@@ -1,0 +1,426 @@
+:root:not([uidensity]) {
+  --uc-disable-autohide: 0;
+  --uc-main-toolbar-height: 36px;
+  --uc-bm-height: calc(32px + 2 * 2px);
+  --uc-autohide-toolbar-speed: 0.2s;
+  --uc-autohide-toolbar-delay: 50ms;
+  --uc-toolbar-opacity: 0.5;
+  --uc-urlbar-opacity: 0.75;
+  --uc-z-toolbar: 100;
+  --uc-z-urlbar-results: 1000;
+  --uc-z-popups: 1001;
+  --uc-toolbox-browser-area-overlap: -1px;
+  --uc-fullscreen-overlay-duration: 250ms;
+  --uc-fullscreen-overlay-delay: 600ms;
+}
+
+:root[uidensity="compact"] {
+  --uc-disable-autohide: 0;
+  --uc-main-toolbar-height: 32px;
+  --uc-bm-height: calc(28px + 2 * 2px);
+  --uc-autohide-toolbar-speed: 0.2s;
+  --uc-autohide-toolbar-delay: 50ms;
+  --uc-toolbar-opacity: 0.5;
+  --uc-urlbar-opacity: 0.75;
+  --uc-z-toolbar: 100;
+  --uc-z-urlbar-results: 1000;
+  --uc-z-popups: 1001;
+  --uc-toolbox-browser-area-overlap: -1px;
+  --uc-fullscreen-overlay-duration: 250ms;
+  --uc-fullscreen-overlay-delay: 600ms;
+}
+
+@media -moz-pref("browser.toolbars.autohide") {
+  :root:not([inFullscreen]) {
+
+    /* ─── Main Toolbar Autohide ───────────────────── */
+
+    #nav-bar {
+      display: flex;
+      overflow: hidden;
+      height: 0 !important;
+      min-height: 0 !important;
+      will-change: height;
+      transition: height var(--uc-autohide-toolbar-speed) ease
+        var(--uc-autohide-toolbar-delay) !important;
+    }
+
+    #nav-bar .toolbar-items,
+    #nav-bar .titlebar-spacer {
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Collapsed state */
+
+    #nav-bar:not([customizing]),
+    #navigator-toolbox:has(#nav-bar:is([collapsed], [collapsed="true"]))
+      #nav-bar {
+      height: 0 !important;
+      min-height: 0 !important;
+    }
+
+    /* Hover/focus state */
+
+    #navigator-toolbox:hover #nav-bar:not([customizing]),
+    #navigator-toolbox:focus-within #nav-bar:not([customizing]) {
+      height: var(--uc-main-toolbar-height) !important;
+      min-height: var(--uc-main-toolbar-height) !important;
+      transition-delay: 0s !important;
+    }
+
+    /* ─── Bookmarks Toolbar Autohide ─────────────── */
+
+    #PersonalToolbar {
+      margin-bottom: calc(
+        var(--uc-toolbox-browser-area-overlap) - var(--uc-bm-height) +
+          var(--uc-main-toolbar-height)
+      );
+      overflow: hidden;
+      will-change: height;
+      transition: height var(--uc-autohide-toolbar-speed) ease
+        var(--uc-autohide-toolbar-delay) !important;
+    }
+
+    /* Collapsed state */
+
+    #PersonalToolbar:not([customizing]),
+    #navigator-toolbox:has(#PersonalToolbar:is([collapsed], [collapsed="true"]))
+      #PersonalToolbar {
+      height: 0 !important;
+      margin-bottom: 4px !important; 
+    }
+
+    /* Hover/focus state */
+    #navigator-toolbox:hover #PersonalToolbar:not([customizing]),
+    #navigator-toolbox:focus-within #PersonalToolbar:not([customizing]),
+    #OtherBookmarks[open="true"] ~ #PersonalToolbar,
+    #mainPopupSet:has(#OtherBookmarksPopup[open])
+      ~ #navigator-toolbox
+      #PersonalToolbar {
+      height: var(--uc-bm-height) !important;
+      transition-delay: 0s !important;
+    }
+
+    /* ─── Keep Toolbars Open While Popups Are Open ── */
+
+    #navigator-toolbox:has(.bookmark-item[open="true"]) #nav-bar,
+    #navigator-toolbox:has(.bookmark-item[open="true"]) #PersonalToolbar,
+    #navigator-toolbox:has(#OtherBookmarks[open="true"]) #nav-bar,
+    #navigator-toolbox:has(#OtherBookmarks[open="true"]) #PersonalToolbar,
+    #navigator-toolbox:has(menupopup[open="true"]) #nav-bar,
+    #navigator-toolbox:has(menupopup[open="true"]) #PersonalToolbar,
+    #mainPopupSet:has(> [panelopen]) ~ #navigator-toolbox #nav-bar {
+      height: var(--uc-main-toolbar-height) !important;
+      min-height: var(--uc-main-toolbar-height) !important;
+      transition-delay: 0ms !important;
+    }
+
+    #navigator-toolbox:has(.bookmark-item[open="true"]) #PersonalToolbar,
+    #navigator-toolbox:has(#OtherBookmarks[open="true"]) #PersonalToolbar,
+    #navigator-toolbox:has(menupopup[open="true"]) #PersonalToolbar,
+    #mainPopupSet:has(> [panelopen]) ~ #navigator-toolbox #PersonalToolbar {
+      height: var(--uc-bm-height) !important;
+      transition-delay: 0ms !important;
+    }
+
+    /* ─── URL Bar & Buttons Autohide Animation ───── */
+
+    #urlbar,
+    #navigator-toolbox toolbarbutton {
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-10px) scale(1);
+      transform-origin: top center;
+      transition:
+        transform var(--uc-autohide-toolbar-speed)
+          cubic-bezier(0.3, 0.1, 0.3, 1) var(--uc-autohide-toolbar-delay),
+        opacity var(--uc-autohide-toolbar-speed)
+          var(--uc-autohide-toolbar-delay) ease;
+    }
+
+    #urlbar {
+      transition-delay: 0s !important;
+    }
+
+    #urlbar[breakout][breakout-extend] .urlbar-input-container {
+      padding: 3px !important;
+    }
+
+    /* Hover/focus state (show both at the same time) */
+
+    #navigator-toolbox:hover #urlbar,
+    #navigator-toolbox:focus-within #urlbar,
+    #navigator-toolbox:hover toolbarbutton,
+    #navigator-toolbox:focus-within toolbarbutton,
+    #mainPopupSet:has(
+        > [panelopen]:not(
+            #ask-chat-shortcuts,
+            #selection-shortcut-action-panel,
+            #chat-shortcuts-options-panel,
+            #tab-preview-panel
+          )
+      )
+      ~ #navigator-toolbox
+      #urlbar,
+    #mainPopupSet:has(
+        > [panelopen]:not(
+            #ask-chat-shortcuts,
+            #selection-shortcut-action-panel,
+            #chat-shortcuts-options-panel,
+            #tab-preview-panel
+          )
+      )
+      ~ #navigator-toolbox
+      toolbarbutton {
+      pointer-events: auto;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition-delay: 0ms !important;
+    }
+
+    /* ─── Keep Toolbar Items Visible While Popups Open ── */
+
+    #navigator-toolbox:has(.bookmark-item[open="true"]) toolbarbutton,
+    #navigator-toolbox:has(menupopup[open="true"]) toolbarbutton,
+    #navigator-toolbox:has(#OtherBookmarks[open="true"]) toolbarbutton,
+    #mainPopupSet:has(
+        > [panelopen]:not(
+            #ask-chat-shortcuts,
+            #selection-shortcut-action-panel,
+            #chat-shortcuts-options-panel,
+            #tab-preview-panel
+          )
+      )
+      ~ #navigator-toolbox
+      toolbarbutton {
+      pointer-events: auto !important;
+      opacity: 1 !important;
+      transform: translateY(0) scale(1) !important;
+      transition-delay: 0ms !important;
+    }
+
+    /* ─── Keep URL Bar Visible While Popups Open ─── */
+
+    #navigator-toolbox:has(.bookmark-item[open="true"]) #urlbar,
+    #navigator-toolbox:has(menupopup[open="true"]) #urlbar,
+    #navigator-toolbox:has(#OtherBookmarks[open="true"]) #urlbar,
+    #mainPopupSet:has(
+        > [panelopen]:not(
+            #ask-chat-shortcuts,
+            #selection-shortcut-action-panel,
+            #chat-shortcuts-options-panel,
+            #tab-preview-panel
+          )
+      )
+      ~ #navigator-toolbox
+      #urlbar {
+      pointer-events: auto !important;
+      opacity: 1 !important;
+      transform: translateY(0) scale(1) !important;
+      transition-delay: 0ms !important;
+    }
+
+    /* URL bar results (megabar) */
+
+    #urlbar[breakout][breakout-extend],
+    #urlbar[open="true"] {
+      opacity: 1;
+      pointer-events: auto;
+      transform: rotateX(0deg);
+      z-index: var(--uc-z-urlbar-results);
+    }
+
+    #urlbar[open="true"] ~ .urlbarView {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Show nav-bar when popups are open */
+
+    #mainPopupSet:has(
+        > [panelopen]:not(
+            #ask-chat-shortcuts,
+            #selection-shortcut-action-panel,
+            #chat-shortcuts-options-panel,
+            #tab-preview-panel
+          )
+      )
+      ~ #navigator-toolbox
+      #nav-bar {
+      height: var(--uc-main-toolbar-height) !important;
+      min-height: var(--uc-main-toolbar-height) !important;
+      opacity: 1;
+      z-index: var(--uc-z-popups);
+      transition-delay: 0ms;
+    }
+
+    /* Show bookmarks toolbar when popups are open */
+
+    #mainPopupSet:has(
+        > [panelopen]:not(
+            #ask-chat-shortcuts,
+            #selection-shortcut-action-panel,
+            #chat-shortcuts-options-panel,
+            #tab-preview-panel
+          )
+      )
+      ~ #navigator-toolbox
+      #PersonalToolbar {
+      height: var(--uc-bm-height) !important;
+      opacity: 1;
+      transition-delay: 0ms;
+    }
+  }
+
+  /* ─── Fullscreen Overlay Mode ─────────────────── */
+
+  @media -moz-pref("browser.fullscreen.autohide") {
+    :root[sizemode="fullscreen"] {
+
+      #urlbar[popover] {
+        pointer-events: auto !important;
+        opacity: 0 !important;
+        transition: all 250ms ease !important;
+        transform: translateY(
+          calc(
+            -10px - var(--tab-min-height) - (var(--tab-block-margin) * 2) -
+              var(--urlbar-container-height)
+          )
+        ) !important;
+      }
+
+      #navigator-toolbox {
+        background-color: var(--uc-bg) !important;
+        position: fixed !important;
+        width: 100vw !important;
+        z-index: 10 !important;
+        transition: all 250ms ease !important;
+        margin-top: 0 !important;
+        transform: translateY(-100%);
+        border-radius: 0 0 8px 8px !important;
+        border-bottom: none !important;
+        box-shadow: none !important;
+      }
+
+      #nav-bar {
+        margin: 0 0 2px 0 !important;
+        --toolbar-edge-padding: 0px !important;
+      }
+
+      #navigator-toolbox:is(:hover, :focus-within, [style=""]),
+      #mainPopupSet:has(
+          > [panelopen]:not(
+              #ask-chat-shortcuts,
+              #selection-shortcut-action-panel,
+              #chat-shortcuts-options-panel,
+              #tab-preview-panel
+            )
+        )
+        ~ #navigator-toolbox {
+        transition-delay: 0ms;
+        transform: translateY(0) !important;
+      }
+
+      #mainPopupSet:has(
+          > [panelopen]:not(
+              #ask-chat-shortcuts,
+              #selection-shortcut-action-panel,
+              #chat-shortcuts-options-panel,
+              #tab-preview-panel
+            )
+        )
+        ~ toolbox
+        #urlbar[popover],
+      #navigator-toolbox:is(:hover, :focus-within, [style=""]) #urlbar[popover],
+      :where(:root[sessionrestored])
+        #urlbar-container
+        > #urlbar[popover]:is([focused], [open]) {
+        pointer-events: auto;
+        opacity: 1 !important;
+        transition-delay: 0ms;
+        transform: translateY(0) !important;
+      }
+    }
+  }
+
+  .bookmark-item[open="true"] {
+    pointer-events: auto !important;
+  }
+
+  /* ─── Customization Mode Fixes ────────────────── */
+
+  :root[customizing] #nav-bar,
+  :root[customizing] #PersonalToolbar {
+    transition: none !important;
+    outline: none !important;
+    opacity: 1 !important;
+  }
+
+  :root[customizing] #nav-bar {
+    height: var(--uc-main-toolbar-height) !important;
+    min-height: var(--uc-main-toolbar-height) !important;
+  }
+
+  :root[customizing] #PersonalToolbar {
+    height: var(--uc-bm-height) !important;
+    min-height: var(--uc-bm-height) !important;
+  }
+
+  :root[customizing] #urlbar,
+  :root[customizing] toolbarbutton {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    pointer-events: auto !important;
+    transition-delay: 0ms !important;
+  }
+
+  :root[customizing] #urlbar * {
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+
+  :root[customizing] #urlbar {
+    margin: -2px 2px !important;
+  }
+}
+/*
+  :root[uidensity="compact"] {
+    #navigator-toolbox {
+      margin-bottom: 4px !important;
+    }
+  }
+
+  :root:not([uidensity]) {
+    #navigator-toolbox {
+      margin-bottom: 6px !important;
+    }
+  }
+}
+*/
+
+@media not -moz-pref("browser.toolbars.autohide") {
+  :root[sizemode="fullscreen"] #navigator-toolbox {
+    border-bottom: none !important;
+    box-shadow: none !important;
+  }
+  :root[sizemode="fullscreen"] #nav-bar {
+    margin-block: 0 !important;
+    min-height: var(--uc-main-toolbar-height) !important;
+    margin-bottom: 2px !important;
+  }
+}
+
+:root[sizemode="fullscreen"] #nav-bar {
+  margin-block-start: -2px !important;
+}
+
+#tabbrowser-tabbox {
+}
+
+#tabbrowser-tabpanels {
+  background: transparent !important;
+  background-image: none !important;
+}

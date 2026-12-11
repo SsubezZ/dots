@@ -1,0 +1,1183 @@
+@import url("colors.css");
+@import url("autohide.css");
+
+@property --uc-bg           { syntax: "<color>"; inherits: true; initial-value: #0F0F0F; }
+@property --uc-fg           { syntax: "<color>"; inherits: true; initial-value: #FFFFFF; }
+@property --uc-accent       { syntax: "<color>"; inherits: true; initial-value: #DDDDDD; }
+@property --uc-hover        { syntax: "<color>"; inherits: true; initial-value: #2B2B2B; }
+@property --uc-hover-active { syntax: "<color>"; inherits: true; initial-value: #DDDDDD; }
+@property --uc-bg-secondary { syntax: "<color>"; inherits: true; initial-value: #0A0A0A; }
+@property --uc-border       { syntax: "<color>"; inherits: true; initial-value: #2B2B2B; }
+
+:root {
+  --uc-rounding: 8px;
+  --toolbar-padding-inline: 0px !important;
+}
+
+/* ─── Live palette aliases ──────────────────────────────────────── */
+@-moz-document url-prefix("chrome://browser/content/browser.xhtml") {
+  /* Only switch to the live Themeboi palette once Firefox has a theme.
+     Until then, colors.css keeps the correct static palette. */
+  :root[lwtheme] {
+    --uc-bg: var(--toolbar-background-color, #222B30);
+    --uc-fg: var(--toolbar-text-color, #BDE6FB);
+    --uc-accent: var(--tab-background-color-selected, #ADD3E7);
+    --uc-hover: var(--toolbarbutton-background-color-hover, #3E474C);
+    --uc-hover-active: var(--toolbarbutton-background-color-active, #ADD3E7);
+    --uc-bg-secondary: var(--toolbar-field-background-color, #1D262B);
+    --uc-fg-muted: color-mix(in srgb, var(--uc-fg) 60%, var(--uc-bg));
+    --uc-border: var(--toolbar-field-border-color, #3E474C);
+  }
+
+  :root {
+    --tabpanel-background-color: var(--uc-bg) !important;
+  }
+}
+
+:root {
+  --focus-outline-color: var(--uc-accent, #dddddd) !important;
+}
+
+:root[inFullscreen] {
+  --uc-disable-autohide: 1;
+}
+:root:not([inFullscreen]) {
+  --uc-disable-autohide: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-accent-primary: var(--uc-accent) !important;
+    --color-accent-primary-hover: color-mix(in srgb, var(--uc-accent) 80%, var(--uc-fg)) !important;
+    --color-accent-primary-active: color-mix(in srgb, var(--uc-accent) 65%, var(--uc-fg)) !important;
+    --color-accent-primary-selected: color-mix(in srgb, var(--uc-accent) 75%, var(--uc-fg)) !important;
+    --toolbarbutton-icon-fill-attention: var(--uc-accent) !important;
+    --button-text-color-primary: var(--uc-bg) !important;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-accent-primary: var(--uc-accent) !important;
+    --color-accent-primary-hover: color-mix(in srgb, var(--uc-accent) 80%, var(--uc-fg)) !important;
+    --color-accent-primary-active: color-mix(in srgb, var(--uc-accent) 65%, var(--uc-fg)) !important;
+    --color-accent-primary-selected: color-mix(in srgb, var(--uc-accent) 75%, var(--uc-fg)) !important;
+    --toolbarbutton-icon-fill-attention: var(--uc-accent) !important;
+    --button-text-color-primary: var(--uc-bg) !important;
+  }
+}
+
+/* Selected text follows the palette instead of the system blue highlight. */
+::selection {
+  background-color: var(--uc-accent) !important;
+  color: var(--uc-bg) !important;
+}
+
+* {
+  border-radius: var(--uc-rounding) !important;
+  border: none !important;
+}
+
+/* Exclude major containers and their direct children */
+html,
+body,
+.moz-custom-content-container,
+#main-window,
+:root[inFullscreen] #browser *,
+#browser,
+#navigator-toolbox,
+#titlebar,
+.browser-toolbox-background,
+#nav-bar,
+#PersonalToolbar,
+#TabsToolbar,
+#toolbar-menubar,
+#sidebar-box,
+#sidebar,
+.sidebar-panel,
+findbar,
+#identity-icon,
+.tab-stack,
+label,
+.urlbarView-title,
+.urlbarView-favicon,
+.urlbarView-overflowable,
+#label-box image {
+  border-radius: 0 !important;
+}
+
+/* Small rounded corners for specific elements */
+#urlbar input,
+/* image:not(.chromeclass-toolbar-additional *), */
+stack.toolbarbutton-badge-stack image,
+.box-inherit.button-box image,
+.identity-popup-security-connection-icon.toolbarbutton-icon,
+.tab-icon-image,
+#picture-in-picture-button-icon,
+toolbarbutton.bookmark-item image,
+menu.menu-iconic.bookmark-item #menu-icon,
+.menuitem-with-favicon img,
+panel * img,
+#customization-container image,
+.menu-iconic.menu-iconic.bookmark-item img,
+.menuitem-iconic.searchmode-switcher-installed img,
+.menuitem-iconic.searchmode-switcher-addEngine img,
+.menuitem-iconic.searchmode-switcher-local img {
+  border-radius: 2px !important;
+}
+
+/* ─── Menubar ───────────────────────────────────── */
+#menubar,
+#main-menubar {
+  margin: 2px 6px !important;
+}
+
+#menubar > menu,
+#main-menubar > menu {
+  border: 1px solid transparent !important;
+  transition:
+    background 0.1s ease,
+    color 0.1s ease,
+    border-color 0.1s ease !important;
+}
+
+#menubar > menu:active,
+#main-menubar > menu:active {
+  opacity: 0.8 !important;
+}
+
+/* ─── Navigator Toolbox ─────────────────────────── */
+#navigator-toolbox {
+  border-bottom: none !important;
+}
+
+/* Suppress the fullscreen slide/transition separator seam. */
+#navigator-toolbox.fullscreen-floating-toolbox {
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+/* ─── Tab Bar ───────────────────────────────────── */
+:root[uidensity="compact"] {
+  /* Firefox adds 4px block margins to the tab strip, inflating 29px to 37px. */
+  --tab-margin-block: 0px !important;
+  --tab-min-height: 28px !important;
+  
+  #TabsToolbar {
+    /* border-bottom: 1px solid var(--uc-border) !important; */
+    margin: 0 0 0px 0 !important;
+    padding: 4px 2px 4px 2px !important;
+  }
+}
+:root:not([uidensity]) {
+  /* Firefox adds 4px block margins to the tab strip, inflating 32px to 40px. */
+  --tab-margin-block: 0px !important;
+
+  #TabsToolbar {
+    margin: 0 !important;
+    padding: 4px 2px 4px 2px !important;
+  }
+}
+/* Tab container to prevent system color bleed */
+#tabbrowser-tabs {
+  border-bottom: none !important;
+}
+
+/* Style the area between tabs and toolbar buttons */
+#TabsToolbar .titlebar-spacer,
+#TabsToolbar .toolbar-items {
+  border-bottom: none !important;
+}
+
+/* Individual tab styling */
+#tabbrowser-tabs .tabbrowser-tab {
+/*  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5)) !important; */
+}
+
+/* Unloaded tab favicon styling */
+#tabbrowser-tabs .tabbrowser-tab[pending="true"] .tab-icon-image {
+  opacity: 0.5 !important;
+  filter: grayscale(100%) brightness(80%) !important;
+}
+
+/* Restore favicon appearance on hover for unloaded tabs */
+/* #tabbrowser-tabs .tabbrowser-tab[pending="true"]:hover .tab-icon-image { */
+/*   opacity: 1 !important; */
+/*   filter: none !important; */
+/* } */
+
+/* Busy tab indicator */
+.tabbrowser-tab[busy] .tab-icon-image {
+  opacity: 0.7 !important;
+  filter: sepia(1) saturate(0.8) !important;
+}
+
+/* Active tab text */
+#tabbrowser-tabs .tabbrowser-tab[selected="true"] .tab-content {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)) !important;
+}
+
+/* Click for all tabs */
+#tabbrowser-tabs .tabbrowser-tab:active .tab-content {
+  opacity: 0.8 !important;
+}
+
+.tab-stack {
+  transition: transform 20ms linear;
+  transform: translateZ(0); /* Hardware acceleration */
+}
+
+#tabbrowser-tabs .tabbrowser-tab {
+  margin-inline: 0 !important;
+}
+
+#TabsToolbar toolbarbutton {
+  margin-inline: 2px !important;
+}
+
+/* Native tab background carries 4px block margins. */
+.tab-background {
+  margin-block: 0 !important;
+}
+
+.tabbrowser-tab:not([pinned]) .tab-close-button {
+  display: flex !important;
+  align-items: center;
+  opacity: 0;
+  transform: translateX(8px);
+  transition:
+    opacity 0.2s ease-out,
+    transform 0.2s ease-out;
+  pointer-events: none;
+}
+.tabbrowser-tab[pinned] .tab-close-button {
+  display: none !important;
+}
+
+.tabbrowser-tab:not([pinned]):hover .tab-close-button {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+  margin-inline: 2px !important;
+  transition: margin-inline 0.25s ease !important;
+}
+
+.tabbrowser-tab:not([pinned]) .tab-content {
+  padding-inline-end: 0 !important;
+  margin-inline-end: 0 !important;
+}
+
+.tab-background {
+  margin-block: 0 !important;
+  transition: background-color 180ms ease, box-shadow 180ms ease !important;
+}
+
+#tabs-newtab-button,
+#new-tab-button {
+  opacity: 0 !important;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease !important;
+  transform: translateX(-16px) !important;
+}
+
+#TabsToolbar:hover #tabs-newtab-button,
+#TabsToolbar:hover #new-tab-button {
+  opacity: 1 !important;
+  transform: translateX(-1px) !important;
+}
+
+
+/*
+.tabbrowser-tab {
+  transform: scale(0.97);
+  transform-origin: left bottom;
+}
+
+.tabbrowser-tab:hover {
+  transform: scale(1);
+  transition: all 5000ms ease-in-out;
+}
+
+.tabbrowser-tab[selected=""] {
+  transform: scale(1) !important;
+}
+.tabbrowser-tab[selected=""]:hover {
+  transform: scale(0.97) !important;
+}
+*/
+
+.tabbrowser-tab:not([pinned]),
+.tab-content:not([pinned]),
+.tab-icon-pending,
+.tab-icon-image,
+.tab-label {
+  transition: all 240ms ease-out !important;
+  visibility: visible !important;
+}
+
+.tab-icon-image {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.86)) !important;
+}
+
+.tabbrowser-tab:not([pinned]) .tab-label,
+.tab-icon-image:not([busy]) {
+  display: flex !important;
+}
+
+/* Pinned tabs: fixed 28px square, icon-only (no label-driven hover expansion).
+   Keep the native 2px overflow-clip padding so tab↔tab gaps stay 4px. */
+#tabbrowser-tabs .tabbrowser-tab[pinned] {
+  flex: 0 0 calc(var(--tab-min-height) + 4px) !important;
+  width: calc(var(--tab-min-height) + 4px) !important;
+  max-width: calc(var(--tab-min-height) + 4px) !important;
+  min-width: calc(var(--tab-min-height) + 4px) !important;
+  padding-inline: 2px !important;
+  margin-inline: 0 !important;
+}
+.tabbrowser-tab[pinned] .tab-stack {
+  width: 100% !important;
+}
+.tabbrowser-tab[pinned] .tab-label-container {
+  display: none !important;
+}
+.tabbrowser-tab[pinned] .tab-content {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  padding-inline: 0 !important;
+}
+.tabbrowser-tab[pinned] .tab-icon-stack {
+  margin-inline: auto !important;
+  justify-content: center !important;
+}
+.tabbrowser-tab[pinned] .tab-icon-image {
+  margin-inline: 0 !important;
+}
+
+@media (min-width: 500px) {
+  #nav-bar toolbarbutton {
+    margin-inline: 1px !important;
+  }
+
+  #alltabs-button {
+  }
+
+  .titlebar-spacer {
+    display: none !important;
+  }
+
+  .titlebar-buttonbox-container {
+    margin: 0 -7px 0 6px !important;
+  }
+}
+:root:not([uidensity]) {
+  #nav-bar {
+    border-top: none !important;
+    margin: -2px -4px -5px -4px !important;
+    padding: 0 3px !important;
+    --toolbarbutton-padding-outer: 1px !important;
+  }
+
+  @media (max-width: 900px) {
+    #nav-bar toolbarbutton {
+      margin-inline: 1px !important;
+    }
+  }
+}
+:root[uidensity="compact"] {
+  --urlbar-input-growth-open-block: 0px !important;
+  /* ─── Navigation Toolbar ────────────────────────── */
+  #nav-bar {
+    border-top: none !important;
+    margin: -2px -4px -5px -4px;
+    padding: 0 3px !important;
+    --toolbarbutton-padding-outer: 1px !important;
+  }
+
+  @media (max-width: 900px) {
+    #nav-bar toolbarbutton {
+      margin-inline: 1px !important;
+    }
+  }
+
+  /* ─── Search Bar (URL Bar) ──────────────────────── */
+  .urlbar-container {
+    height: auto !important;
+  }
+
+  #urlbar[focused="true"] {
+  }
+  
+  .urlbar-background {
+  }
+
+  #urlbar[breakout][breakout-extend] .urlbar-background {
+  }
+
+  .urlbar-container {
+    --urlbar-container-height: 28px !important;
+    --urlbar-container-padding-block: 3px !important;
+  }
+
+  .urlbar-input-container {
+    height: auto !important;
+    overflow: visible !important;
+    margin: 0 1px !important;
+  }
+
+  #urlbar:not([noresults]):not([open]) .urlbar-input-container {
+  }
+
+  #urlbar:[breakout][breakout-extend] .urlbar-input-container {
+  }
+      
+  @media -moz-pref("browser.toolbars.autohide") {
+    #urlbar[breakout][breakout-extend] .urlbar-input-container {
+    }
+  }
+
+  #tracking-protection-icon-container {
+  }
+
+  .searchmode-switcher-chicklet label {
+  }
+
+  #urlbar-go-button {
+    margin: inherit !important;
+  }
+  #urlbar[breakout][breakout-extend] #urlbar-go-button {
+  }
+
+  #page-action-buttons {
+  }
+  #star-button-box {
+  }
+  #urlbar[breakout][breakout-extend] {
+  }
+}
+
+:root:not([uidensity]) {
+  --urlbar-input-growth-open-block: 0px !important;
+
+  .urlbar-container {
+    height: auto !important;
+    --urlbar-container-height: 36px !important;
+    --urlbar-container-padding-block: 2px !important;
+  }
+
+  .urlbar-input-container {
+    height: auto !important;
+    overflow: visible !important;
+    margin: 0 1px !important;
+  }
+}
+
+/* 4px gap between the URL bar and its neighbouring toolbar buttons. */
+#urlbar-container {
+  margin-inline: 2px !important;
+}
+
+#urlbar-zoom-button {
+  height: 22px !important;
+  min-height: 22px !important;
+}
+
+#urlbar-zoom-button label {
+  margin-top: -1px !important;
+}
+
+
+#urlbar * input {
+  /* text-align: center !important; */
+  /* transform: translateX(-1%) !important; */
+}
+
+/* RTL support for URL bar */
+#urlbar[breakout][breakout-extend]:-moz-locale-dir(rtl) {
+  direction: rtl !important;
+}
+
+/* URL bar results */
+.urlbarView {
+  z-index: var(--uc-z-urlbar-results) !important;
+  overflow: visible !important;
+}
+
+.urlbarView-background {
+  margin: 0 -6px -3px -6px !important;
+}
+
+.urlbarView-results {
+  --uc-view-bg-outset: calc(
+    var(--urlbar-background-overhang-open, 0px) +
+    var(--urlbarview-margin-inline, 7px) +
+    6px
+  );
+  box-sizing: border-box !important;
+  width: calc(100% + 2 * var(--uc-view-bg-outset)) !important;
+  margin-inline: calc(-1 * var(--uc-view-bg-outset)) !important;
+  padding-inline: calc(var(--uc-view-bg-outset) - 2px) !important;
+  scrollbar-gutter: stable both-edges;
+}
+
+.urlbarView-body-inner {
+}
+
+.urlbarView-body-outer {
+  
+}
+
+#urlbar-results {
+  
+}
+.urlbar[popover-open] > .urlbar-input-container {
+  padding-block: 0 !important;
+}
+.urlbarView-row {
+  margin: 0px 4px 6px 4px !important;
+  padding: 18px 6px !important;
+  min-height: 24px !important;
+  max-height: 36px !important;
+  height: auto !important;
+  line-height: 1.5 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  transition: all 0.5s ease !important;
+}
+
+@media (max-width: 590px) {
+  .urlbarView-row {
+    padding: 32px 6px !important;
+  }
+}
+
+.urlbarView-no-wrap,
+.urlbarView-url,
+.urlbarView-action {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  transition: margin 0.5s ease !important;
+}
+
+:root:not([sizemode="fullscreen"]):not([inFullscreen]) {
+  #urlbar-container * {
+  transition:
+    opacity 200ms ease,
+    transform 250ms ease,
+    margin 200ms ease,
+    padding 200ms ease,
+    inset 300ms ease !important;
+  }
+}
+
+/* ─── Compact Extensions ──────────────────────────── */
+#unified-extensions-view{
+  --uei-icon-size: 16px;
+}
+.unified-extensions-item-menu-button.subviewbutton{
+  padding: 0px !important;
+  margin-inline-end: 0 !important;
+}
+.unified-extensions-item-action-button.subviewbutton{
+  padding-block: 6px !important;
+}
+.unified-extensions-item-menu-button.subviewbutton > .toolbarbutton-icon{
+  padding: 4px !important;
+}
+.unified-extensions-item-message-deck{
+  display: none
+}
+#unified-extensions-view > vbox > vbox > .unified-extensions-item{
+  padding-block: 0px !important;
+}
+#unified-extensions-panel .unified-extensions-item{
+  margin-block: 0 !important;
+}
+
+/* ─── Bookmark Toolbar ──────────────────────────── */
+:root[uidensity="compact"] {
+  #PersonalToolbar {
+    /* border-radius: 0 0 8px 8px; */
+    margin: 3px 0 0 0 !important;
+    padding: 0 2.25px 0 2.25px !important;
+    overflow: visible !important;
+    transition: all 250ms ease !important;
+  }
+
+  #PersonalToolbar
+    .bookmark-item:not(#OtherBookmarksPopup menu):not(
+      #OtherBookmarksPopup menuitem
+    ):not(#OtherBookmarks):not(.toolbar-menupopup menuitem) {
+    width: 28px !important;
+    height: 28px !important;
+    margin: 4px 2px 4px 2px !important;
+    /*    background-color: red !important;*/
+
+    #PlacesChevron {
+      margin: 4px 2px 4px 2px !important;
+    }
+  }
+}
+#PersonalToolbar #OtherBookmarks {
+  margin: 4px 1.75px 4px 1.75px !important;
+  /*      background-color: red !important;*/
+}
+:root:not([uidensity]) {
+  #PersonalToolbar {
+    margin: 3px 0 0 0 !important;
+    padding: 0 2.25px !important;
+    overflow: visible !important;
+    transition: all 250ms ease !important;
+  }
+
+  #PersonalToolbar
+    .bookmark-item:not(#OtherBookmarksPopup menu):not(
+      #OtherBookmarksPopup menuitem
+    ):not(#OtherBookmarks):not(.toolbar-menupopup menuitem) {
+    width: 32px !important;
+    height: 32px !important;
+    margin: 4px 2px 4px 2px !important;
+    background-color: transparent !important;
+  }
+
+  #PersonalToolbar #OtherBookmarks {
+    margin: 4px 2px 4px 2px !important;
+    background-color: transparent !important;
+  }
+  #PlacesChevron {
+    margin: 4px 2px 4px 2px !important;
+  }
+}
+#PersonalToolbar
+  .bookmark-item:not(#OtherBookmarksPopup menu):not(
+    #OtherBookmarksPopup menuitem
+  ):not(#OtherBookmarks):not(menu)
+  .toolbarbutton-text {
+  display: none !important;
+}
+
+#PersonalToolbar
+  .bookmark-item:not(#OtherBookmarksPopup menu):not(
+    #OtherBookmarksPopup menuitem
+  ):not(#OtherBookmarks)
+  .toolbarbutton-icon {
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 !important;
+  transform: translate(0%, 0%) !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35)) !important;
+}
+
+#OtherBookmarks image {
+  transform: translate(0%, 0%) !important;
+}
+
+/* ─── Findbar Toolbar ──────────────────────────── */
+findbar {
+  padding: 0 !important;
+}
+
+findbar:not([hidden]) {
+    margin: -2px 0 -10px 0px !important;
+}
+
+findbar .findbar-textbox:focus,
+findbar .findbar-textbox:focus-visible {
+  outline: var(--focus-outline-width, 2px) solid var(--uc-accent) !important;
+  outline-offset: var(--focus-outline-inset, -2px) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+.findbar-container {
+  margin: 4px -8px -2px -3px !important;
+  transition: all 1000ms ease !important;
+}
+.findbar-container toolbarbutton {
+  width: 25px !important;
+  height: 25px !important;
+}
+.findbar-closebutton {
+  margin: 6px 0 -40px 6px !important;
+  width: 25px !important;
+  height: 25px !important;
+}
+
+/* ─── Colors ──────────────────────────── */
+/* Menubar Colors */
+#menubar,
+#main-menubar {
+  color: var(--uc-fg) !important;
+}
+#menubar > menu,
+#main-menubar > menu {
+  color: var(--uc-fg) !important;
+  border: 1px solid transparent !important;
+}
+
+#menubar > menu:hover,
+#main-menubar > menu:hover {
+  background-color: var(--uc-hover) !important;
+  color: var(--uc-fg) !important;
+}
+
+#menubar > menu:active,
+#main-menubar > menu:active {
+  background-color: var(--uc-accent) !important;
+  color: var(--uc-bg) !important;
+}
+
+#menubar > menu[open],
+#main-menubar > menu[open] {
+  background-color: var(--uc-accent) !important;
+  color: var(--uc-bg) !important;
+}
+
+#tabbrowser-tabs .tabbrowser-tab[selected=""] .tab-background {
+  background-color: var(--uc-accent) !important;
+  filter: none !important;
+}
+
+#tabbrowser-tabs .tabbrowser-tab[selected=""] .tab-text {
+  color: var(--uc-bg) !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)) !important;
+}
+
+/* Unloaded tab colors */
+#tabbrowser-tabs .tabbrowser-tab[pending="true"] .tab-content {
+  -moz-appearance: none !important;
+  color: var(--uc-fg-muted) !important;
+}
+
+#tabbrowser-tabs .tabbrowser-tab[pending="true"] .tab-icon-image {
+    opacity: 0 !important;
+    filter: grayscale(100%) brightness(80%) !important;
+}
+
+/* Throbber */
+#tabbrowser-tabs .tabbrowser-tab[busy] .tab-throbber::before {
+  fill: var(--uc-fg) !important;
+  filter: none !important;
+}
+
+#tabbrowser-tabs .tabbrowser-tab[selected=""][busy] .tab-throbber::before {
+  fill: var(--uc-bg) !important;
+  filter: none !important;
+}
+
+#tabbrowser-tabs .tabbrowser-tab[selected="true"][busy] .tab-throbber::before {
+  fill: var(--uc-bg) !important;
+  filter: none !important;
+}
+
+/* Progress Bar */
+.tabbrowser-tab[selected] .tab-loading-burst[bursting]::before {
+  background-color: var(--uc-bg) !important;
+  fill: var(--uc-accent) !important;
+}
+
+.tabbrowser-tab:not([selected]) .tab-loading-burst[bursting]::before {
+  background-color: var(--uc-fg) !important;
+  fill: var(--uc-fg) !important;
+}
+
+.urlbarView-row {
+    transition: color 20s ease !important;
+}
+
+.urlbarView-row[selected] {
+  background: var(--uc-fg) !important;
+  color: var(--uc-bg) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+}
+
+.urlbarView-row[selected]:hover {
+  background: var(--uc-fg) !important;
+  color: var(--uc-bg) !important;
+}
+
+.urlbarView-row:not([selected]):hover {
+  background: var(--uc-accent) !important;
+  color: var(--uc-bg) !important;
+}
+
+.urlbarView-row:not([selected]):hover .urlbarView-url,
+.urlbarView-row:not([selected]):hover .urlbarView-action {
+  color: var(--uc-bg) !important;
+}
+
+.urlbarView-url,
+.urlbarView-action {
+  color: var(--uc-fg) !important;
+}
+
+.urlbarView-row[selected] .urlbarView-url,
+.urlbarView-row[selected] .urlbarView-action {
+  color: var(--uc-bg) !important;
+}
+
+/* Transparency Styles */
+.browser-toolbox-background,
+#toolbar-menubar,
+#navigator-toolbox,
+#TabsToolbar,
+#Tabs,
+#nav-bar,
+#PersonalToolbar,
+#titlebar {
+  -moz-appearance: none !important;
+  border: none;
+  box-shadow: none !important;
+}
+
+#browser,
+#urlbar-background {
+  -moz-appearance: none !important;
+  border: none;
+  box-shadow: none !important;
+}
+
+/* Transparency Background Colors */
+#main-window {
+  border: none !important;
+  outline: none !important;
+  transition:
+    all 0.5s ease,
+    --uc-bg 0.5s ease,
+    --uc-fg 0.5s ease,
+    --uc-accent 0.5s ease,
+    --uc-hover 0.5s ease,
+    --uc-hover-active 0.5s ease,
+    --uc-bg-secondary 0.5s ease,
+    --uc-border 0.5s ease !important;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --uc-toolbar-opacity: 1;
+    --lwt-accent-color: var(--uc-fg) !important;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --uc-toolbar-opacity: 0.75;
+    /* --lwt-accent-color: color-mix( */
+    /*   in srgb, */
+    /*   var(--uc-bg-secondary) calc(var(--uc-toolbar-opacity) * 155%), */
+    /*   transparent */
+    /* ) !important; */
+     --lwt-accent-color: var(--uc-bg) !important;
+  }
+}
+
+findbar,
+#titlebar,
+#toolbar-menubar,
+#TabsToolbar,
+#Tabs,
+#nav-bar,
+#PersonalToolbar,
+#tabbrowser-tabbox,
+.sidebar-main {
+  background-color: transparent !important;
+  border: none !important;
+  background-image: none !important;
+}
+
+/* The toolbox itself stays opaque so toolbar icons never sit on the bare
+   window/OS background (that is what broke button contrast in light themes). */
+#navigator-toolbox,
+.browser-toolbox-background {
+  background-color: var(--uc-bg) !important;
+  border: none !important;
+  background-image: none !important;
+}
+
+/* The area behind the tab box. It used to be transparent, so it showed
+   --lwt-accent-color (which is --uc-fg in light mode, hence the dark patch).
+   Give it the palette background directly. */
+#browser {
+  background-color: var(--uc-bg) !important;
+}
+
+/* ─── Toolbar buttons: keep icons legible in every palette ─────── */
+#nav-bar toolbarbutton > .toolbarbutton-icon,
+#nav-bar toolbarbutton > .toolbarbutton-badge-stack,
+#PersonalToolbar toolbarbutton > .toolbarbutton-icon,
+#TabsToolbar toolbarbutton > .toolbarbutton-icon,
+#toolbar-menubar toolbarbutton > .toolbarbutton-icon {
+  fill: var(--uc-fg) !important;
+}
+
+/* Hover/active use a translucent tint of the foreground, so the button
+   background always contrasts with the icon instead of matching it. */
+#nav-bar toolbarbutton:not(#urlbar-zoom-button):not([disabled]):hover > :is(.toolbarbutton-icon, .toolbarbutton-text, .toolbarbutton-badge-stack),
+#PersonalToolbar toolbarbutton:not(.bookmark-item):not([disabled]):hover > :is(.toolbarbutton-icon, .toolbarbutton-text, .toolbarbutton-badge-stack),
+#TabsToolbar toolbarbutton:not([disabled]):hover > :is(.toolbarbutton-icon, .toolbarbutton-text, .toolbarbutton-badge-stack) {
+  background-color: color-mix(in srgb, var(--uc-fg) 14%, transparent) !important;
+}
+
+#nav-bar toolbarbutton:not(#urlbar-zoom-button):not([disabled]):is(:hover:active, [open], [checked]) > :is(.toolbarbutton-icon, .toolbarbutton-text, .toolbarbutton-badge-stack),
+#PersonalToolbar toolbarbutton:not(.bookmark-item):not([disabled]):is(:hover:active, [open], [checked]) > :is(.toolbarbutton-icon, .toolbarbutton-text, .toolbarbutton-badge-stack),
+#TabsToolbar toolbarbutton:not([disabled]):is(:hover:active, [open], [checked]) > :is(.toolbarbutton-icon, .toolbarbutton-text, .toolbarbutton-badge-stack) {
+  background-color: color-mix(in srgb, var(--uc-fg) 24%, transparent) !important;
+}
+
+/* Bookmark items are the odd ones out in Firefox: their hover/active is
+   painted on the button itself, while the inner icon/text also gets a
+   tint. That stacked into two shades, and `active` used the raw light
+   --uc-hover-active. Give them a single layer with the same values as
+   the other toolbars. */
+#PersonalToolbar toolbarbutton.bookmark-item:not([disabled]) {
+  background-color: transparent !important;
+}
+
+#PersonalToolbar toolbarbutton.bookmark-item:not([disabled], [open]):hover {
+  background-color: color-mix(in srgb, var(--uc-fg) 14%, transparent) !important;
+}
+
+#PersonalToolbar toolbarbutton.bookmark-item:not([disabled]):is(:hover:active, [open]) {
+  background-color: color-mix(in srgb, var(--uc-fg) 24%, transparent) !important;
+}
+
+#PersonalToolbar toolbarbutton.bookmark-item > :is(.toolbarbutton-icon, .toolbarbutton-text, .toolbarbutton-badge-stack) {
+  background-color: transparent !important;
+}
+
+#main-window[sizemode="normal"] #tabbrowser-tabbox,
+#main-window[sizemode="maximized"] #tabbrowser-tabbox {
+  color: transparent !important;
+  box-shadow: none !important;
+}
+
+#main-window[uidensity="compact"][sizemode="normal"] #tabbrowser-tabbox,
+#main-window[uidensity="compact"][sizemode="maximized"] #tabbrowser-tabbox {
+  margin: 0 4px 4px 4px !important;
+}
+
+#main-window:not([uidensity])[sizemode="normal"] #tabbrowser-tabbox,
+#main-window:not([uidensity])[sizemode="maximized"] #tabbrowser-tabbox {
+  margin: 0 4px 4px 4px !important;
+}
+
+#tabbrowser-tabbox {
+  transition: all 250ms ease !important;
+  transition-delay: 0.5s !important;
+}
+
+/* ─── Undo Transparency Styles ───────────────────── */
+/* #TabsToolbar, */
+/* #TabsToolbar .titlebar-spacer, */
+/* #TabsToolbar .toolbar-items, */
+/* #tabbrowser-tabs, */
+/* #tabbrowser-tabs .tabbrowser-tab, */
+/* #PersonalToolbar, */
+/* #nav-bar, */
+/* #navigator-toolbox #nav-bar .toolbarbutton-1 { */
+/*   background-color: var(--uc-bg-secondary) !important; */
+/* } */
+/* #urlbar-background, */
+/* #urlbar[focused=""] { */
+/*   background: var(--uc-hover) !important; */
+/* } */
+/* #urlbar[focused=""] { */
+/*   outline: 2px solid var(--uc-accent) !important; */
+/* } */
+
+/* ─── Bookmark properties dialog ─────────────────────────────────
+   Add/Edit Bookmark and Add/Edit Folder are not part of browser.xhtml:
+   Firefox loads bookmarkProperties.xhtml in its own chrome document
+   (reparented into the window-modal dialog). LightweightThemeConsumer
+   only initialises on the browser window, so none of the live theme
+   variables (--toolbar-*, --panel-*) exist in that document. Without
+   overrides its root keeps the system `-moz-Dialog` paint, which is
+   why it stayed plain white. Use the static palette generated into
+   colors.css, which the same color script writes alongside colors.json. */
+@-moz-document url-prefix("chrome://browser/content/places/bookmarkProperties.xhtml") {
+  :root {
+    background-color: var(--uc-bg, #0f0f0f) !important;
+    color: var(--uc-fg, #ffffff) !important;
+
+    --focus-outline-color: var(--uc-accent, #dddddd) !important;
+
+    --background-color-box: var(--uc-bg-secondary, #0a0a0a) !important;
+    --background-color-canvas: var(--uc-bg, #0f0f0f) !important;
+    --text-color: var(--uc-fg, #ffffff) !important;
+    --text-color-deemphasized: var(--uc-fg-muted, #cccccc) !important;
+    --border-color-interactive: var(--uc-border, #2b2b2b) !important;
+
+    --input-background-color: var(--uc-bg-secondary, #0a0a0a) !important;
+    --input-text-color: var(--uc-fg, #ffffff) !important;
+    --input-border-color: var(--uc-border, #2b2b2b) !important;
+
+    --button-background-color: var(--uc-bg-secondary, #0a0a0a) !important;
+    --button-background-color-hover: color-mix(in srgb, var(--uc-fg, #fff) 14%, var(--uc-bg-secondary, #0a0a0a)) !important;
+    --button-background-color-active: color-mix(in srgb, var(--uc-fg, #fff) 24%, var(--uc-bg-secondary, #0a0a0a)) !important;
+    --button-text-color: var(--uc-fg, #ffffff) !important;
+    --button-text-color-hover: var(--uc-fg, #ffffff) !important;
+    --button-text-color-active: var(--uc-fg, #ffffff) !important;
+    --button-border-color: var(--uc-border, #2b2b2b) !important;
+
+    --select-background-color: var(--uc-bg-secondary, #0a0a0a) !important;
+    --select-text-color: var(--uc-fg, #ffffff) !important;
+    --select-border-color: var(--uc-border, #2b2b2b) !important;
+
+    --panel-background-color: var(--uc-bg, #0f0f0f) !important;
+    --panel-text-color: var(--uc-fg, #ffffff) !important;
+    --panel-border-color: var(--uc-border, #2b2b2b) !important;
+    --panel-footer-background-color: var(--uc-bg-secondary, #0a0a0a) !important;
+  }
+
+  /* Root <window> and the visible <dialog> surface. */
+  #bookmarkproperties,
+  #bookmarkpropertiesdialog {
+    background-color: var(--uc-bg, #0f0f0f) !important;
+    color: var(--uc-fg, #ffffff) !important;
+  }
+
+  /* Name / location / tags / keyword fields. */
+  #editBookmarkPanelContent input {
+    background-color: var(--uc-bg-secondary, #0a0a0a) !important;
+    color: var(--uc-fg, #ffffff) !important;
+    border: 1px solid var(--uc-border, #2b2b2b) !important;
+  }
+
+  /* Folder dropdown. */
+  #editBMPanel_folderMenuList {
+    appearance: none !important;
+    background-color: var(--uc-bg-secondary, #0a0a0a) !important;
+    color: var(--uc-fg, #ffffff) !important;
+    border: 1px solid var(--uc-border, #2b2b2b) !important;
+  }
+
+  /* Folder picker and tags autocomplete popups. */
+  #bookmarkproperties menupopup,
+  #bookmarkproperties panel {
+    background-color: var(--uc-bg, #0f0f0f) !important;
+    color: var(--uc-fg, #ffffff) !important;
+    --panel-background-color: var(--uc-bg, #0f0f0f) !important;
+    --panel-text-color: var(--uc-fg, #ffffff) !important;
+    --panel-border-color: var(--uc-border, #2b2b2b) !important;
+    --panel-footer-background-color: var(--uc-bg-secondary, #0a0a0a) !important;
+  }
+
+  #bookmarkproperties menupopup > menuitem:is(:hover, [_moz-menuactive="true"]),
+  #bookmarkproperties menupopup > menu:is(:hover, [_moz-menuactive="true"]) {
+    background-color: color-mix(in srgb, var(--uc-fg, #fff) 14%, transparent) !important;
+    color: var(--uc-fg, #ffffff) !important;
+  }
+
+  /* Folder tree and tags list. */
+  #editBMPanel_folderTree,
+  #editBMPanel_tagsSelector {
+    background-color: var(--uc-bg-secondary, #0a0a0a) !important;
+    color: var(--uc-fg, #ffffff) !important;
+    border: 1px solid var(--uc-border, #2b2b2b) !important;
+  }
+
+  #editBMPanel_tagsSelector > richlistitem[selected] {
+    background-color: var(--uc-accent, #dddddd) !important;
+    color: var(--uc-bg, #0f0f0f) !important;
+  }
+
+  treechildren::-moz-tree-row(selected),
+  treechildren::-moz-tree-row(current, focus) {
+    background-color: var(--uc-accent, #dddddd) !important;
+    border-color: var(--uc-accent, #dddddd) !important;
+  }
+
+  treechildren::-moz-tree-cell-text(selected),
+  treechildren::-moz-tree-cell-text(current, focus) {
+    color: var(--uc-bg, #0f0f0f) !important;
+  }
+
+  /* New Folder and the expander buttons (light DOM buttons). */
+  #editBMPanel_newFolderButton,
+  #editBMPanel_foldersExpander,
+  #editBMPanel_tagsSelectorExpander,
+  #bookmarkpropertiesdialog .expander-up,
+  #bookmarkpropertiesdialog .expander-down {
+    background-color: var(--uc-bg-secondary, #0a0a0a) !important;
+    color: var(--uc-fg, #ffffff) !important;
+    fill: var(--uc-fg, #ffffff) !important;
+    border: 1px solid var(--uc-border, #2b2b2b) !important;
+  }
+
+  #editBMPanel_newFolderButton:hover,
+  #editBMPanel_foldersExpander:hover,
+  #editBMPanel_tagsSelectorExpander:hover,
+  #bookmarkpropertiesdialog .expander-up:hover,
+  #bookmarkpropertiesdialog .expander-down:hover {
+    background-color: color-mix(in srgb, var(--uc-fg, #fff) 14%, var(--uc-bg-secondary, #0a0a0a)) !important;
+  }
+
+  #editBMPanel_newFolderButton:hover:active,
+  #editBMPanel_foldersExpander:hover:active,
+  #editBMPanel_tagsSelectorExpander:hover:active,
+  #bookmarkpropertiesdialog .expander-up:hover:active,
+  #bookmarkpropertiesdialog .expander-down:hover:active {
+    background-color: color-mix(in srgb, var(--uc-fg, #fff) 24%, var(--uc-bg-secondary, #0a0a0a)) !important;
+  }
+
+  /* Accept / Cancel live in the <dialog> shadow DOM and are exposed
+     through ::part(), so they need to be styled from the outside. */
+  #bookmarkpropertiesdialog::part(dialog-button) {
+    appearance: none !important;
+    background-color: var(--uc-bg-secondary, #0a0a0a) !important;
+    color: var(--uc-fg, #ffffff) !important;
+    border: 1px solid var(--uc-border, #2b2b2b) !important;
+  }
+
+  #bookmarkpropertiesdialog::part(dialog-button):hover {
+    background-color: color-mix(in srgb, var(--uc-fg, #fff) 14%, var(--uc-bg-secondary, #0a0a0a)) !important;
+  }
+
+  #bookmarkpropertiesdialog::part(dialog-button):active {
+    background-color: color-mix(in srgb, var(--uc-fg, #fff) 24%, var(--uc-bg-secondary, #0a0a0a)) !important;
+  }
+}
+
+/* The star/"Add Bookmark" panel is part of browser.xhtml, so it has the
+   live variables. Pin it explicitly in case the theme's popup keys are
+   missing or overridden by the panel's own defaults. */
+#editBookmarkPanel {
+  --panel-background-color: var(--uc-bg) !important;
+  --panel-text-color: var(--uc-fg) !important;
+  --panel-border-color: var(--uc-border) !important;
+}
+
+
+/*
+#TabsToolbar {
+  background-color: purple !important;
+  z-index: -3 !important;
+}
+#nav-bar {
+  background-color: green !important;
+  z-index: -2 !important;
+}
+#PersonalToolbar {
+  background-color: black !important;
+  z-index: -3 !important;
+}
+#tabbrowser-tabs .tab-background,
+#nav-bar toolbarbutton > .toolbarbutton-icon,
+#nav-bar toolbarbutton > .toolbarbutton-badge-stack,
+#PersonalToolbar toolbarbutton > .toolbarbutton-icon,
+#TabsToolbar toolbarbutton > .toolbarbutton-icon,
+#toolbar-menubar toolbarbutton > .toolbarbutton-icon {
+  background-color: red !important;
+}
+.urlbar-input-container img {
+  background-color: red !important;
+}
+#PersonalToolbar toolbarbutton.bookmark-item:not([disabled]) {
+  background-color: red !important;
+}
+*/

@@ -47,7 +47,7 @@
     },
     {
       "type": "gpu",
-      "format": "{1} {2} - {4}",
+      // "format": "{1} {2} - {4}",
       "temp": true,
     },
     "memory",

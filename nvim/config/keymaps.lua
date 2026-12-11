@@ -11,3 +11,6 @@ map("n", "<leader>rp", ":RunProject<CR>", { desc = "Run Project" })
 map("n", "<leader>fc", function()
   Snacks.dashboard.pick("files", { cwd = vim.fn.stdpath("config"), follow = true, hidden = true })
 end, { desc = "Find Config Files" })
+
+map("n", "<C-S-a>", "ggVG", { desc = "Select All" })
+map("i", "<C-S-a>", "<Esc>ggVG", { desc = "Select All" })

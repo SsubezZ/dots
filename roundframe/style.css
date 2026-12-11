@@ -1,0 +1,54 @@
+* {
+  transition: all 0.25s ease-in;
+}
+
+.top {
+  background: alpha(@theme_bg_color, 0.95);
+}
+
+.bottom {
+  background: alpha(@theme_bg_color, 0.95);
+}
+
+.left {
+  background: alpha(@theme_bg_color, 0.95);
+}
+
+.right {
+  background: alpha(@theme_bg_color, 0.95);
+}
+
+.top-left {
+  background: alpha(@theme_bg_color, 0.95);
+}
+
+.top-right {
+  background: alpha(@theme_bg_color, 0.95);
+}
+
+/* .bottom-left { */
+/*   background: alpha(@theme_bg_color, 0.75); */
+/*   border-bottom-left-radius: 12px; */
+/*   box-shadow: -11px 1px 100px 12px black; */
+/* } */
+/**/
+/* .bottom-right { */
+/*   background: alpha(@theme_bg_color, 0.75); */
+/*   border-bottom-right-radius: 12px; */
+/*   box-shadow: 11px 1px 10px 12px black; */
+/* } */
+
+.bottom-left,
+.bottom-right {
+  background: alpha(@theme_bg_color, 0.95);
+  /* background: black; */
+  /* border-radius: 12px; */
+  /* box-shadow: 0px 0px 0px 5px alpha(black, 1); */
+}
+.bottom-left-mask {
+  background: red;
+}
+
+.bottom-right-mask {
+  background: red;
+}

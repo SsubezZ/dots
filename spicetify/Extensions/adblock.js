@@ -1,4 +1,7 @@
 "use strict";
+/**
+ * @author ririxi
+ */
 const loadWebpack = () => {
   try {
     const require = window.webpackChunkclient_web.push([
@@ -53,6 +56,19 @@ const getSlotsClient = (functionModules, transport) => {
     return null;
   }
 };
+const getTestingClient = (functionModules, transport) => {
+  try {
+    const testing = functionModules.find(
+      (m) =>
+        m.SERVICE_ID === "spotify.ads.esperanto.testing.proto.Testing" ||
+        m.SERVICE_ID === "spotify.ads.esperanto.proto.Testing",
+    );
+    return new testing(transport);
+  } catch (error) {
+    console.error("adblockify: Failed to get testing client", error);
+    return null;
+  }
+};
 const map = new Map();
 const retryCounter = (slotId, action) => {
   if (!map.has(slotId)) map.set(slotId, { count: 0 });
@@ -66,9 +82,7 @@ const retryCounter = (slotId, action) => {
   // @ts-expect-error: Events are not defined in types
   await new Promise((res) => Spicetify.Events.webpackLoaded.on(res));
   const webpackCache = loadWebpack();
-  // @ts-expect-error: createInternalMap, RemoteConfigResolver is not defined in types
-  const { Platform, createInternalMap, Locale, RemoteConfigResolver } =
-    Spicetify;
+  const { Platform, Locale } = Spicetify;
   const { AdManagers } = Platform;
   if (!AdManagers?.audio || Object.keys(AdManagers).length === 0) {
     setTimeout(adblockify, 100);
@@ -85,7 +99,13 @@ const retryCounter = (slotId, action) => {
     return;
   }
   const { CosmosAsync } = Spicetify;
-  const slots = await CosmosAsync.get("sp://ads/v1/slots");
+  let slots = [];
+  const slotsClient = getSlotsClient(
+    webpackCache.functionModules,
+    productState.transport,
+  );
+  if (slotsClient) slots = (await slotsClient.getSlots()).adSlots;
+  else slots = await CosmosAsync.get("sp://ads/v1/slots");
   const hideAdLikeElements = () => {
     const css = document.createElement("style");
     const upgradeText = Locale.get("upgrade.tooltip.title");
@@ -110,9 +130,15 @@ const retryCounter = (slotId, action) => {
   const configureAdManagers = async () => {
     try {
       const { billboard, leaderboard, sponsoredPlaylist } = AdManagers;
-      await CosmosAsync.post("sp://ads/v1/testing/playtime", {
-        value: -100000000000,
-      });
+      const testingClient = getTestingClient(
+        webpackCache.functionModules,
+        productState.transport,
+      );
+      if (testingClient) testingClient.addPlaytime({ seconds: -100000000000 });
+      else
+        await CosmosAsync.post("sp://ads/v1/testing/playtime", {
+          value: -100000000000,
+        });
       await audio.disable();
       audio.isNewAdsNpvEnabled = false;
       await billboard.disable();
@@ -137,9 +163,12 @@ const retryCounter = (slotId, action) => {
   };
   const bindToSlots = async () => {
     for (const slot of slots) {
-      subToSlot(slot.slot_id);
+      subToSlot(slot.slotId || slot.slot_id);
       setTimeout(
-        () => handleAdSlot({ adSlotEvent: { slotId: slot.slot_id } }),
+        () =>
+          handleAdSlot({
+            adSlotEvent: { slotId: slot.slotId || slot.slot_id },
+          }),
         50,
       );
     }
@@ -203,7 +232,7 @@ const retryCounter = (slotId, action) => {
   };
   const intervalUpdateSlotSettings = async () => {
     for (const slot of slots) {
-      updateSlotSettings(slot.slot_id);
+      updateSlotSettings(slot.slotId || slot.slot_id);
     }
   };
   const subToSlot = (slot) => {
@@ -253,7 +282,6 @@ const retryCounter = (slotId, action) => {
         "undefined"
       )
         expFeatures.enablePremiumUserForMiniPlayer.value = true;
-      // if (typeof expFeatures?.enableSmartShuffle?.value !== "undefined") expFeatures.enableSmartShuffle.value = false;
       localStorage.setItem(
         "spicetify-exp-features",
         JSON.stringify(expFeatures),
@@ -262,11 +290,23 @@ const retryCounter = (slotId, action) => {
         enableEsperantoMigration: true,
         enableInAppMessaging: false,
         hideUpgradeCTA: true,
-        //enableSmartShuffle: false,
         enablePremiumUserForMiniPlayer: true,
       };
-      const map = createInternalMap(overrides);
-      RemoteConfigResolver.value.setOverrides(map);
+      // @ts-expect-error: RemoteConfigResolver is not defined in types
+      if (Spicetify?.RemoteConfigResolver) {
+        // @ts-expect-error: createInternalMap is not defined in types
+        const map = Spicetify.createInternalMap(overrides);
+        // @ts-expect-error: RemoteConfigResolver is not defined in types
+        Spicetify.RemoteConfigResolver.value.setOverrides(map);
+      } else if (Spicetify.Platform?.RemoteConfigDebugAPI) {
+        const RemoteConfigDebugAPI = Spicetify.Platform.RemoteConfigDebugAPI;
+        for (const [key, value] of Object.entries(overrides)) {
+          await RemoteConfigDebugAPI.setOverride(
+            { source: "web", type: "boolean", name: key },
+            value,
+          );
+        }
+      }
     } catch (error) {
       console.error(
         "adblockify: Failed inside `enableExperimentalFeatures` function\n",
@@ -274,6 +314,23 @@ const retryCounter = (slotId, action) => {
       );
     }
   };
+  // const checkSpotifyVersion = (): boolean => {
+  // 	const version = Spicetify.Platform.version.split(".").map((i: string) => Number.parseInt(i));
+  // 	if (version[0] === 1 && version[1] >= 2 && version[2] >= 56) {
+  // 		console.error("adblockify: Unsupported version of spotify. Not launching further");
+  // 		// @ts-expect-error: Snackbar is not defined in types
+  // 		Spicetify.Snackbar.enqueueSnackbar(
+  // 			"adblockify: Spotify version `1.2.56` and higher are NOT supported at this moment. Spicetify does not support these at this moment either. Please downgrade to `1.2.55` to use adblockify and block Spotify updates",
+  // 			{
+  // 				variant: "error",
+  // 				autoHideDuration: 10000,
+  // 			}
+  // 		);
+  // 		return true;
+  // 	}
+  // 	return false;
+  // };
+  // if (checkSpotifyVersion()) return;
   bindToSlots();
   hideAdLikeElements();
   // to enable one day if disabling `enableInAppMessages` exp feature doesn't work

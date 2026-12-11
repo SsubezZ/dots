@@ -2,8 +2,8 @@
 @define-color foreground-alpha   alpha(@theme_fg_color, 0.9);
 @define-color foreground-beta    alpha(@theme_fg_color, 0.75);
 @define-color background         alpha(@theme_bg_color, 1);
-@define-color background-alpha   alpha(@theme_base_color, 0.5);
-@define-color background-beta    alpha(@theme_base_color, 0.75);
+@define-color background-alpha   alpha(@theme_bg_color, 0.5);
+@define-color background-beta    alpha(@theme_bg_color, 0.95);
 @define-color border             alpha(@borders, 1);
 @define-color button-alpha       alpha(@theme_selected_bg_color, 0.5);
 @define-color accent-bg          alpha(@theme_selected_bg_color, 1);
@@ -13,18 +13,26 @@
   all: unset;
   font-family: "Fira Sans Regular";
   font-size: 14px;
-  border-radius: 8px;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.floating-notifications.background
+  .notification-row
+  .notification-background:first-child {
+  margin-top: 0;
 }
 
 .floating-notifications.background .notification-row .notification-background {
   color: @foreground;
   background-color: @background-beta;
-  margin: 2px 4px 0 0;
+  margin: 0px 0px 2px 0;
   border: 1px solid @border;
   transition:
     background-color 0.25s linear,
     color 0.25s linear,
-    border-color 0.5s linear;
+    border-color 0.3s linear,
+    text-shadow 0.05s linear;
 }
 
 .floating-notifications.background
@@ -32,11 +40,12 @@
   .notification-background
   .notification {
   padding: 5px;
-  text-shadow:
-    -1px -1px 2px @background-alpha,
-    1px -1px 2px @background-alpha,
-    -1px 1px 2px @background-alpha,
-    1px 1px 2px @background-alpha;
+  text-shadow: 0 1px 2px @background;
+  /* text-shadow: */
+  /*   -1px -1px 2px @background-alpha, */
+  /*   1px -1px 2px @background-alpha, */
+  /*   -1px 1px 2px @background-alpha, */
+  /*   1px 1px 2px @background-alpha; */
 }
 
 .floating-notifications.background
@@ -164,15 +173,21 @@
   background-color: transparent;
 }
 
+#control-center-window {
+  border-radius: 12px;
+}
+
 .control-center {
   background-color: @background-beta;
   color: @foreground;
   padding: 10px;
   border: 1px solid @border;
+  border-radius: 12px;
   transition:
     background-color 0.25s linear,
     color 0.25s linear,
-    border-color 0.5s linear;
+    border-color 0.3s linear,
+    text-shadow 0.05s linear;
 }
 
 .control-center .widget-title {
@@ -188,7 +203,7 @@
 .control-center .widget-title button {
   font-weight: normal;
   color: @foreground;
-  background-color: @background-alpha;
+  background-color: @background-beta;
   margin: 0;
   padding: 10px;
   border: 1px solid @border;
@@ -198,7 +213,7 @@
 .control-center .widget-title button:hover {
   background-color: @accent-bg;
   color: @accent-fg;
-  border: 1px solid @background;
+  border: 1px solid @accent-bg;
 }
 
 .control-center .widget-title button:active {
@@ -214,16 +229,18 @@
   transition:
     background-color 0.25s linear,
     color 0.25s linear,
-    border-color 0.5s linear;
+    border-color 0.3s linear,
+    text-shadow 0.05s linear;
 }
 
 .control-center .notification-row .notification-background .notification {
   padding: 5px;
-  text-shadow:
-    -1px -1px 2px @background-alpha,
-    1px -1px 2px @background-alpha,
-    -1px 1px 2px @background-alpha,
-    1px 1px 2px @background-alpha;
+  text-shadow: 0 1px 2px @background;
+  /* text-shadow: */
+  /*   -1px -1px 2px @background-alpha, */
+  /*   1px -1px 2px @background-alpha, */
+  /*   -1px 1px 2px @background-alpha, */
+  /*   1px 1px 2px @background-alpha; */
 }
 
 .control-center
@@ -359,7 +376,10 @@
 }
 
 .control-center .notification-row .notification-background:hover {
-  text-shadow: none;
+  /* background-color: #00cccc; */
+  /* color: @accent-fg; */
+  /* text-shadow: none; */
+  text-shadow: 0 1px 2px @background;
 }
 
 .control-center .notification-row .notification-background:active {
@@ -416,15 +436,20 @@ button {
   margin: 5px;
   padding: 5px;
   border: 1px solid @border;
-  transition: all 0.25s linear;
+  transition:
+    background-color 0.25s linear,
+    color 0.25s linear,
+    border-color 0.3s linear,
+    text-shadow 0.05s linear;
 }
 
 button:hover {
   color: @accent-fg;
   background: @accent-bg;
-  border: 1px solid @background;
+  border: 1px solid @accent-bg;
   padding: 5px;
-  text-shadow: none;
+  /* text-shadow: none; */
+  text-shadow: 0 1px 2px @background-beta;
 }
 
 button:disabled {
@@ -478,11 +503,12 @@ scrollbar {
 }
 
 .widget-mpris label {
-  text-shadow:
-    -1px -1px 2px @background-alpha,
-    1px -1px 2px @background-alpha,
-    -1px 1px 2px @background-alpha,
-    1px 1px 2px @background-alpha;
+  /* text-shadow: */
+  /*   -1px -1px 2px @background-alpha, */
+  /*   1px -1px 2px @background-alpha, */
+  /*   -1px 1px 2px @background-alpha, */
+  /*   1px 1px 2px @background-alpha; */
+  text-shadow: 0 1px 2px @background-beta;
   margin-right: 10px;
   padding: 5px;
   border: 1px solid @border;
@@ -525,7 +551,7 @@ scrollbar {
 .widget-mpris button:hover {
   color: @accent-fg;
   background: @accent-bg;
-  border: 1px solid @background;
+  border: 1px solid @accent-bg;
   padding: 5px;
 }
 
@@ -561,8 +587,8 @@ scrollbar {
 }
 
 .widget-volume {
-  border-bottom-left-radius: 0px;
-  border-bottom-right-radius: 0px;
+  /* border-bottom-left-radius: 0px; */
+  /* border-bottom-right-radius: 0px; */
 }
 
 .widget-backlight {
@@ -590,9 +616,9 @@ scrollbar {
 
 .widget-volume trough slider,
 .widget-backlight trough slider {
-  background: @accent-bg;
+  background: shade(@accent-bg, 0.95);
   margin: -5px;
-  min-height: 5px;
+  min-height: 25px;
   min-width: 5px;
 }
 
@@ -606,14 +632,14 @@ scrollbar {
 }
 
 .widget-volume {
-  border-bottom: none;
-  padding: 5px 10px 0px 10px;
+  /* border-bottom: none; */
+  padding: 10px 10px 10px 10px;
 }
 
 .widget-backlight {
   border-top: none;
   /* margin-bottom: 10px; */
-  padding: 0px 10px 5px 10px;
+  padding: 0px 10px 10px 10px;
 }
 
 .widget-volume .text-button {
@@ -641,20 +667,20 @@ scrollbar {
 }
 
 .widget-buttons-grid {
-  margin: 0 0 10px 0;
-  padding: 5px;
-  background: @background-alpha;
-  border: 1px solid @border;
+  margin: 0 -5px 10px -5px;
+  padding: 0px;
+  /* background: @background-alpha; */
+  /* border: 1px solid @border; */
 }
 
 .widget-buttons-grid > flowbox > flowboxchild > button {
   margin: 5px;
-  padding: 1rem 3rem;
+  padding: 1rem 2rem;
   background: @background-alpha;
 }
 
 .widget-buttons-grid > flowbox > flowboxchild > button:hover {
-  background: @accent-bg;
+  background: shade(@accent-bg, 0.95);
   color: @accent-fg;
 }
 
@@ -665,4 +691,22 @@ scrollbar {
 
 .carouselindicatordots {
   color: @foreground;
+}
+
+tooltip {
+  margin: 2px;
+  padding: 5px 10px;
+  background: @background;
+  color: @accent-bg;
+  border: 1px solid @border;
+  text-shadow:
+    -1px -1px 2px @background,
+    1px -1px 2px @background,
+    -1px 1px 2px @background,
+    1px 1px 2px @background;
+  box-shadow:
+    -1px -1px 2px alpha(@border, 0.25),
+    1px -1px 2px alpha(@border, 0.25),
+    -1px 1px 2px alpha(@border, 0.25),
+    1px 1px 2px alpha(@border, 0.25);
 }

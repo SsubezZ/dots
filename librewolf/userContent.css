@@ -1,0 +1,40 @@
+@import url("colors.css");
+
+@namespace url("http://www.w3.org/1999/xhtml");
+
+@-moz-document url("about:home"),
+  url("about:newtab"),
+  url("about:privatebrowsing") {
+  body {
+    display: none !important;
+  }
+  .personalize-button,
+  .customize-menu-button,
+  [id*="customize"] {
+    display: none !important;
+  }
+}
+
+@-moz-document url("about:preferences") {
+  :root {
+
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --in-content-page-background: #00000000 !important;
+        --in-content-box-background: #00000088 !important;
+        --background-color-canvas: transparent !important;
+        --color-accent-primary: var(--color-cyan-10) !important;
+      }
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --in-content-page-background: #00000000 !important;
+        --in-content-box-background: #00000088 !important;
+        --background-color-canvas: transparent !important;
+        --color-accent-primary: var(--color-cyan-60) !important;
+      }
+    }
+  }
+}

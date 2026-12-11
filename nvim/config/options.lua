@@ -10,5 +10,5 @@ opt.winborder = "rounded" -- or "single", "double", "solid", "custom".
 opt.swapfile = false
 
 vim.filetype.add({
-	pattern = { [".*/hypr/.*%.conf"] = "hyprlang", [".*%.rasi"] = "rasi" },
+  pattern = { [".*/hypr/.*%.conf"] = "hyprlang", [".*%.rasi"] = "rasi" },
 })
